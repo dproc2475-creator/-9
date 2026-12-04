@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="hy" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ֆունկցիաների գրաֆիկների տեղաշարժը | Նախագծային աշխատանք</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Armenian & JetBrains Mono for Math -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Նուրբ մաթեմատիկական վանդակավոր ֆոն */
+        .math-grid-bg {
+            background-color: #f8fafc;
+            background-image: 
+                linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        
+        /* Սլայդերների գեղեցիկ ձևավորում */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #4f46e5;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.4);
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 math-grid-bg antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- Վերին նավիգացիոն վահանակ (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Լոգո / Վերնագիր -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center font-mono font-bold text-lg shadow-md shadow-brand-600/20 group-hover:bg-brand-700 transition">
+                        f(x)
+                    </div>
+                    <div>
+                        <span class="font-bold text-slate-900 text-sm sm:text-base block leading-tight">Գրաֆիկների Տեղաշարժ</span>
+                        <span class="text-xs text-slate-500 font-medium">Նախագծային աշխատանք</span>
+                    </div>
+                </a>
+
+                <!-- Նավիգացիոն հղումներ -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#playground" class="hover:text-brand-600 transition">Ինտերակտիվ լաբորատորիա</a>
+                    <a href="#functions-grid" class="hover:text-brand-600 transition">Ֆունկցիաների տեսակներ</a>
+                    <a href="#rules" class="hover:text-brand-600 transition">Տեղաշարժի կանոններ</a>
+                </nav>
+
+                <!-- Աջ կողմի կոճակ -->
+                <a href="#functions-grid" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-600 hover:text-white font-semibold text-sm transition">
+                    <span>Բաժիններ</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Գլխավոր հատված (Hero Section) -->
+    <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-100/80 text-brand-700 text-xs sm:text-sm font-semibold mb-6 border border-brand-200">
+                <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                Մաթեմատիկա և Ինֆորմատիկա • Հետազոտական նախագիծ
+            </div>
+            
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight max-w-4xl mx-auto leading-tight">
+                Ֆունկցիաների գրաֆիկների տեղաշարժը <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-emerald-600">կոորդինատային առանցքներով</span>
+            </h1>
+            
+            <p class="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                Ուսումնասիրեք, թե ինչպես են բանաձևի պարամետրերի փոփոխությունները ազդում ֆունկցիայի գրաֆիկի դիրքի վրա՝ տեղաշարժելով այն աբսցիսների (<span class="font-mono font-bold text-slate-800">OX</span>) և օրդինատների (<span class="font-mono font-bold text-slate-800">OY</span>) առանցքների երկայնքով։
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#playground" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-lg shadow-brand-600/25 transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span>Փորձարկել գրաֆիկը</span>
+                </a>
+                <a href="#functions-grid" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-semibold border border-slate-200 shadow-sm transition flex items-center justify-center gap-2">
+                    <span>Ընտրել ֆունկցիա</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ինտերակտիվ Գրաֆիկական Լաբորատորիա (Interactive Playground) -->
+    <section id="playground" class="py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-200/80 overflow-hidden">
+                <div class="p-6 sm:p-8 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Ինտերակտիվ ցուցադրություն</span>
+                        <h2 class="text-2xl font-bold text-slate-900 mt-1">Գրաֆիկի տեղաշարժի սիմուլյատոր</h2>
+                    </div>
+                    <!-- Լեգենդ -->
+                    <div class="flex flex-wrap items-center gap-5 text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 border-t-2 border-dashed border-slate-400"></span>
+                            <span class="text-slate-600">Սկզբնական՝ <span class="font-mono font-semibold">y = f(x)</span></span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-1 rounded-full bg-brand-600"></span>
+                            <span class="text-slate-800 font-medium">Տեղաշարժված՝ <span class="font-mono font-semibold text-brand-600">y = f(x - a) + b</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Կառավարման վահանակ (Ձախ մաս) -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50/70 border-b lg:border-b-0 lg:border-r border-slate-200/80 flex flex-col justify-between space-y-6">
+                        <div class="space-y-6">
+                            <!-- Ֆունկցիայի ընտրություն -->
+                            <div>
+                                <label for="funcSelect" class="block text-sm font-bold text-slate-700 mb-2">
+                                    1. Ընտրեք սկզբնական ֆունկցիան
+                                </label>
+                                <select id="funcSelect" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition shadow-sm">
+                                    <option value="quadratic">Քառակուսային ֆունկցիա՝ y = x²</option>
+                                    <option value="abs">Մոդուլով ֆունկցիա՝ y = |x|</option>
+                                    <option value="sqrt">Քառակուսի արմատ՝ y = √x</option>
+                                    <option value="cubic">Խորանարդային ֆունկցիա՝ y = x³</option>
+                                    <option value="sin">Եռանկյունաչափական՝ y = sin(x)</option>
+                                    <option value="reciprocal">Հակադարձ համեմատականություն՝ y = 1/x</option>
+                                </select>
+                            </div>
+
+                            <!-- Հորիզոնական տեղաշարժ (a) -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="shiftX" class="text-sm font-bold text-slate-700">
+                                        Տեղաշարժ <span class="font-mono text-brand-600">OX</span> առանցքով (<span class="font-mono">a</span>)
+                                    </label>
+                                    <span id="valX" class="px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 font-mono font-bold text-sm">0</span>
+                                </div>
+                                <input type="range" id="shiftX" min="-5" max="5" step="0.5" value="0" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-400 font-mono mt-1">
+                                    <span>-5 (ձախ)</span>
+                                    <span>0</span>
+                                    <span>+5 (աջ)</span>
+                                </div>
+                            </div>
+
+                            <!-- Ուղղահայաց տեղաշարժ (b) -->
+                            <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="shiftY" class="text-sm font-bold text-slate-700">
+                                        Տեղաշարժ <span class="font-mono text-emerald-600">OY</span> առանցքով (<span class="font-mono">b</span>)
+                                    </label>
+                                    <span id="valY" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-mono font-bold text-sm">0</span>
+                                </div>
+                                <input type="range" id="shiftY" min="-5" max="5" step="0.5" value="0" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-400 font-mono mt-1">
+                                    <span>-5 (ներքև)</span>
+                                    <span>0</span>
+                                    <span>+5 (վերև)</span>
+                                </div>
+                            </div>
+
+                            <!-- Ստացված բանաձևը և բացատրությունը -->
+                            <div class="p-4 rounded-2xl bg-brand-900 text-white shadow-inner">
+                                <div class="text-xs text-brand-200 uppercase tracking-wider font-semibold mb-1">Ստացված ֆունկցիայի բանաձևը</div>
+                                <div id="dynamicFormula" class="font-mono text-xl sm:text-2xl font-bold text-amber-300 tracking-wide">
+                                    y = x²
+                                </div>
+                                <p id="shiftDescription" class="mt-2 text-xs sm:text-sm text-brand-100 leading-relaxed">
+                                    Գրաֆիկը գտնվում է իր սկզբնական դիրքում։ Շարժեք սահիչները՝ տեղաշարժը տեսնելու համար։
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Վերականգնել կոճակ -->
+                        <button id="resetBtn" type="button" class="w-full py-2.5 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-sm transition flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            <span>Վերադարձնել սկզբնական դիրքին</span>
+                        </button>
+                    </div>
+
+                    <!-- Կոորդինատային հարթություն (Canvas - Աջ մաս) -->
+                    <div class="lg:col-span-7 p-4 sm:p-6 bg-white flex items-center justify-center relative min-h-[380px] sm:min-h-[460px]">
+                        <div id="canvasContainer" class="w-full h-full min-h-[360px] sm:min-h-[440px] relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50/30">
+                            <canvas id="graphCanvas" class="block w-full h-full"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ֆունկցիաների տեսակներ (Հղումների քարտեր՝ հետագա էջերի համար) -->
+    <section id="functions-grid" class="py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">Ուսումնական բաժիններ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3">
+                    Ուսումնասիրվող ֆունկցիաների գրաֆիկները
+                </h2>
+                <p class="mt-3 text-slate-600 text-base">
+                    Ընտրեք համապատասխան ֆունկցիան՝ դրա հատկություններին, կառուցման քայլերին և կոորդինատային առանցքներով տեղաշարժի առանձնահատկություններին ծանոթանալու համար։
+                </p>
+            </div>
+
+            <!-- Քարտերի ցանց (Grid) - Այստեղ հետագայում կավելացվեն հղումները -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- 1. Գծային ֆունկցիա -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
+                                <!-- Ուղիղ գծի SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 16h24M16 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M6 24L26 6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = kx + b</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Գծային ֆունկցիա</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Ուղիղ գծի զուգահեռ տեղաշարժը <span class="font-mono">OY</span> առանցքով՝ կախված ազատ անդամից (<span class="font-mono">b</span>), և թեքության անկյան փոփոխությունը։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <!-- Հղման տեղ (Հետագայում փոխարինել href="#" համապատասխան էջով) -->
+                        <a href="#linear-function" data-function="linear" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 2. Քառակուսային ֆունկցիա -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100">
+                                <!-- Պարաբոլի SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 22h24M16 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M7 6Q16 34 25 6" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = (x - m)² + n</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Քառակուսային ֆունկցիա</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Պարաբոլի գագաթի <span class="font-mono">(m; n)</span> տեղաշարժը հորիզոնական և ուղղահայաց ուղղություններով։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="#quadratic-function" data-function="quadratic" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 3. Հակադարձ համեմատականություն -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+                                <!-- Հիպերբոլի SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 16h24M16 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M18 6C18.5 12 20 13.5 26 14" stroke-linecap="round"/>
+                                    <path d="M6 18C12 18.5 13.5 20 14 26" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = k/(x - a) + b</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Հակադարձ համեմատականություն</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Հիպերբոլի և նրա ասիմպտոտների (<span class="font-mono">x = a</span>, <span class="font-mono">y = b</span>) տեղաշարժը կոորդինատային հարթության վրա։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="#reciprocal-function" data-function="reciprocal" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 4. Քառակուսի արմատի ֆունկցիա -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
+                                <!-- Արմատի SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 22h24M10 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M10 22Q12 11 26 9" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = √(x - a) + b</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Քառակուսի արմատի ֆունկցիա</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Գրաֆիկի սկզբնակետի <span class="font-mono">(a; b)</span> և որոշման տիրույթի փոփոխությունը տեղաշարժերի արդյունքում։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="#sqrt-function" data-function="sqrt" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 5. Մոդուլով ֆունկցիա -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100">
+                                <!-- Մոդուլի V-աձև SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 22h24M16 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M7 9L16 22L25 9" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = |x - a| + b</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Մոդուլով ֆունկցիա</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Անկյունագագաթի տեղաշարժը <span class="font-mono">(a; b)</span> կետ և համաչափության առանցքի դիրքի որոշումը։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="#abs-function" data-function="abs" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- 6. Եռանկյունաչափական ֆունկցիաներ -->
+                <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-brand-300 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100">
+                                <!-- Սինուսոիդի SVG -->
+                                <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <path d="M4 16h24M16 4v24" stroke="#cbd5e1" stroke-width="1.5"/>
+                                    <path d="M5 16C8 8 13 8 16 16C19 24 24 24 27 16" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <span class="font-mono text-xs font-bold px-3 py-1 rounded-lg bg-slate-100 text-slate-700">y = sin(x - a) + b</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-brand-600 transition">Եռանկյունաչափական</h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            Սինուսոիդի և կոսինուսոիդի փուլային տեղաշարժը <span class="font-mono">OX</span> առանցքով և արժեքների տիրույթի շեղումը։
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100">
+                        <a href="#trig-function" data-function="trig" class="function-link inline-flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-slate-50 group-hover:bg-brand-600 text-slate-700 group-hover:text-white font-semibold text-sm transition">
+                            <span>Բացել բաժինը</span>
+                            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Հիմնական կանոնների հուշաթերթիկ (Theory Rules Section) -->
+    <section id="rules" class="py-16 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Տեղաշարժի հիմնական կանոնները</h2>
+                <p class="mt-2 text-slate-600 text-sm sm:text-base">
+                    Ամփոփ ուղեցույց՝ ցանկացած <span class="font-mono font-bold text-slate-800">y = f(x)</span> ֆունկցիայի գրաֆիկը կառուցելու համար
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Կանոն 1: OY առանցք -->
+                <div class="p-6 sm:p-8 rounded-2xl bg-emerald-50/60 border border-emerald-200/80">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-mono font-bold text-sm">y = f(x) + b</span>
+                        <h3 class="text-lg font-bold text-slate-900">Տեղաշարժ OY առանցքով</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">↑</span>
+                            <span>Եթե <strong>b &gt; 0</strong>, ապա <span class="font-mono">y = f(x)</span> գրաֆիկը տեղաշարժվում է <strong>b միավոր վերև</strong>։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">↓</span>
+                            <span>Եթե <strong>b &lt; 0</strong>, ապա <span class="font-mono">y = f(x)</span> գրաֆիկը տեղաշարժվում է <strong>|b| միավոր ներքև</strong>։</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Կանոն 2: OX առանցք -->
+                <div class="p-6 sm:p-8 rounded-2xl bg-brand-50/70 border border-brand-200/80">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="px-3 py-1 rounded-lg bg-brand-600 text-white font-mono font-bold text-sm">y = f(x - a)</span>
+                        <h3 class="text-lg font-bold text-slate-900">Տեղաշարժ OX առանցքով</h3>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-700">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-200 text-brand-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">→</span>
+                            <span>Եթե <strong>a &gt; 0</strong> (<span class="font-mono">f(x - a)</span>), ապա գրաֆիկը տեղաշարժվում է <strong>a միավոր աջ</strong>։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-200 text-brand-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">←</span>
+                            <span>Եթե <strong>a &lt; 0</strong> (<span class="font-mono">f(x + |a|)</span>), ապա գրաֆիկը տեղաշարժվում է <strong>|a| միավոր ձախ</strong>։</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ծանուցման պատուհան (Toast) ժամանակավոր հղումների սեղմման դեպքում -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-lg bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <div class="text-sm">
+            <p class="font-bold text-white" id="toastTitle">Բաժինը պատրաստվում է</p>
+            <p class="text-slate-300 text-xs mt-0.5">Այս կոճակին շուտով կկցվի համապատասխան էջի հղումը։</p>
+        </div>
+    </div>
+
+    <!-- Ստորին հատված (Footer) -->
+    <footer class="bg-slate-900 text-slate-400 py-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-brand-600 text-white flex items-center justify-center font-mono font-bold text-sm">
+                    f(x)
+                </div>
+                <span class="text-slate-200 font-semibold text-sm">Ֆունկցիաների գրաֆիկների տեղաշարժը</span>
+            </div>
+            <p class="text-xs sm:text-sm text-center sm:text-right">
+                Նախագծային աշխատանք • Մաթեմատիկա և Ինֆորմատիկա • 2026
+            </p>
+        </div>
+    </footer>
+
+    <!-- Ինտերակտիվ գրաֆիկի ծրագրային տրամաբանություն -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const canvas = document.getElementById('graphCanvas');
+            const ctx = canvas.getContext('2d');
+            const container = document.getElementById('canvasContainer');
+
+            const funcSelect = document.getElementById('funcSelect');
+            const shiftXInput = document.getElementById('shiftX');
+            const shiftYInput = document.getElementById('shiftY');
+            const valXDisplay = document.getElementById('valX');
+            const valYDisplay = document.getElementById('valY');
+            const dynamicFormula = document.getElementById('dynamicFormula');
+            const shiftDescription = document.getElementById('shiftDescription');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Ֆունկցիաների սահմանումներ
+            const functions = {
+                quadratic: {
+                    fn: (x) => x * x,
+                    format: (a, b) => {
+                        const inner = a === 0 ? 'x²' : (a > 0 ? `(x - ${a})²` : `(x + ${Math.abs(a)})²`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = ${inner}${outer}`;
+                    }
+                },
+                abs: {
+                    fn: (x) => Math.abs(x),
+                    format: (a, b) => {
+                        const inner = a === 0 ? '|x|' : (a > 0 ? `|x - ${a}|` : `|x + ${Math.abs(a)}|`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = ${inner}${outer}`;
+                    }
+                },
+                sqrt: {
+                    fn: (x) => (x >= 0 ? Math.sqrt(x) : NaN),
+                    format: (a, b) => {
+                        const inner = a === 0 ? '√x' : (a > 0 ? `√(x - ${a})` : `√(x + ${Math.abs(a)})`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = ${inner}${outer}`;
+                    }
+                },
+                cubic: {
+                    fn: (x) => x * x * x,
+                    format: (a, b) => {
+                        const inner = a === 0 ? 'x³' : (a > 0 ? `(x - ${a})³` : `(x + ${Math.abs(a)})³`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = ${inner}${outer}`;
+                    }
+                },
+                sin: {
+                    fn: (x) => Math.sin(x),
+                    format: (a, b) => {
+                        const inner = a === 0 ? 'sin(x)' : (a > 0 ? `sin(x - ${a})` : `sin(x + ${Math.abs(a)})`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = ${inner}${outer}`;
+                    }
+                },
+                reciprocal: {
+                    fn: (x) => (Math.abs(x) < 0.04 ? NaN : 1 / x),
+                    format: (a, b) => {
+                        const denom = a === 0 ? 'x' : (a > 0 ? `(x - ${a})` : `(x + ${Math.abs(a)})`);
+                        const outer = b === 0 ? '' : (b > 0 ? ` + ${b}` : ` - ${Math.abs(b)}`);
+                        return `y = 1/${denom}${outer}`;
+                    }
+                }
+            };
+
+            // Canvas-ի չափերի հարմարեցում էկրանին (Retina աջակցությամբ)
+            function resizeCanvas() {
+                const rect = container.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = rect.width * dpr;
+                canvas.height = rect.height * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                draw();
+            }
+
+            // Կոորդինատային ցանցի և գրաֆիկների նկարում
+            function draw() {
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                ctx.clearRect(0, 0, width, height);
+
+                const centerX = width / 2;
+                const centerY = height / 2;
+                // Մեկ միավորի երկարությունը պիքսելներով
+                const scale = Math.min(width, height) / 14;
+
+                // 1. Ցանցի գծեր (Grid)
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.lineWidth = 1;
+
+                const maxUnitsX = Math.ceil(centerX / scale);
+                const maxUnitsY = Math.ceil(centerY / scale);
+
+                for (let i = -maxUnitsX; i <= maxUnitsX; i++) {
+                    const x = centerX + i * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, height);
+                    ctx.stroke();
+                }
+
+                for (let j = -maxUnitsY; j <= maxUnitsY; j++) {
+                    const y = centerY + j * scale;
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(width, y);
+                    ctx.stroke();
+                }
+
+                // 2. Առանցքներ (OX և OY)
+                ctx.strokeStyle = '#64748b';
+                ctx.lineWidth = 2;
+
+                // OX առանցք
+                ctx.beginPath();
+                ctx.moveTo(0, centerY);
+                ctx.lineTo(width, centerY);
+                ctx.stroke();
+
+                // OY առանցք
+                ctx.beginPath();
+                ctx.moveTo(centerX, 0);
+                ctx.lineTo(centerX, height);
+                ctx.stroke();
+
+                // Առանցքների նշումներ (X, Y, 0 և թվեր)
+                ctx.fillStyle = '#475569';
+                ctx.font = '600 12px "JetBrains Mono", monospace';
+                ctx.fillText('X', width - 18, centerY - 8);
+                ctx.fillText('Y', centerX + 10, 18);
+                ctx.fillText('0', centerX - 14, centerY + 15);
+
+                ctx.font = '11px "JetBrains Mono", monospace';
+                ctx.fillStyle = '#94a3b8';
+                for (let i = -maxUnitsX + 1; i < maxUnitsX; i++) {
+                    if (i === 0) continue;
+                    const x = centerX + i * scale;
+                    ctx.fillText(i.toString(), x - 4, centerY + 15);
+                }
+                for (let j = -maxUnitsY + 1; j < maxUnitsY; j++) {
+                    if (j === 0) continue;
+                    const y = centerY - j * scale;
+                    ctx.fillText(j.toString(), centerX + 7, y + 4);
+                }
+
+                // Ընթացիկ պարամետրերը
+                const selectedKey = funcSelect.value;
+                const funcObj = functions[selectedKey];
+                const a = parseFloat(shiftXInput.value);
+                const b = parseFloat(shiftYInput.value);
+
+                // 3. Սկզբնական ֆունկցիա y = f(x) (Կետագծերով)
+                plotFunction(funcObj.fn, 0, 0, '#94a3b8', 2, [6, 6], centerX, centerY, scale, width, height);
+
+                // 4. Տեղաշարժված ֆունկցիա y = f(x - a) + b (Վառ կապույտ գծով)
+                plotFunction(funcObj.fn, a, b, '#4f46e5', 3.5, [], centerX, centerY, scale, width, height);
+
+                // 5. Բնորոշ կետի (օրինակ՝ գագաթի) նշում, եթե կիրառելի է
+                if (['quadratic', 'abs', 'sqrt', 'cubic'].includes(selectedKey)) {
+                    const px = centerX + a * scale;
+                    const py = centerY - b * scale;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#10b981';
+                    ctx.fill();
+                    ctx.strokeStyle = '#ffffff';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+                }
+
+                updateUI(funcObj, a, b);
+            }
+
+            // Կորի գծման օգնական ֆունկցիա
+            function plotFunction(fn, a, b, color, lineWidth, dashPattern, centerX, centerY, scale, width, height) {
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.lineWidth = lineWidth;
+                ctx.setLineDash(dashPattern);
+                ctx.beginPath();
+
+                let isDrawing = false;
+                const step = 1.5; // պիքսելային քայլ
+
+                for (let px = 0; px <= width; px += step) {
+                    const mathX = (px - centerX) / scale;
+                    const mathY = fn(mathX - a) + b;
+
+                    if (isNaN(mathY) || !isFinite(mathY)) {
+                        isDrawing = false;
+                        continue;
+                    }
+
+                    const py = centerY - mathY * scale;
+
+                    // Խզումների կանխում (օրինակ՝ 1/x ֆունկցիայի դեպքում)
+                    if (py < -height || py > height * 2) {
+                        isDrawing = false;
+                        continue;
+                    }
+
+                    if (!isDrawing) {
+                        ctx.moveTo(px, py);
+                        isDrawing = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Տեքստային տվյալների թարմացում
+            function updateUI(funcObj, a, b) {
+                valXDisplay.textContent = a > 0 ? `+${a}` : a;
+                valYDisplay.textContent = b > 0 ? `+${b}` : b;
+                dynamicFormula.textContent = funcObj.format(a, b);
+
+                if (a === 0 && b === 0) {
+                    shiftDescription.textContent = 'Գրաֆիկը գտնվում է իր սկզբնական դիրքում (a = 0, b = 0)։';
+                    return;
+                }
+
+                const parts = [];
+                if (a > 0) parts.push(`${a} միավոր աջ (OX առանցքով)`);
+                if (a < 0) parts.push(`${Math.abs(a)} միավոր ձախ (OX առանցքով)`);
+                if (b > 0) parts.push(`${b} միավոր վերև (OY առանցքով)`);
+                if (b < 0) parts.push(`${Math.abs(b)} միավոր ներքև (OY առանցքով)`);
+
+                shiftDescription.textContent = `Սկզբնական գրաֆիկը տեղաշարժված է ${parts.join(' և ')}։`;
+            }
+
+            // Իրադարձությունների ունկնդիրներ
+            funcSelect.addEventListener('change', draw);
+            shiftXInput.addEventListener('input', draw);
+            shiftYInput.addEventListener('input', draw);
+
+            resetBtn.addEventListener('click', () => {
+                shiftXInput.value = 0;
+                shiftYInput.value = 0;
+                draw();
+            });
+
+            window.addEventListener('resize', resizeCanvas);
+
+            // Ժամանակավոր հղումների ծանուցում (մինչև իրական հղումների ավելացումը)
+            const toast = document.getElementById('toastNotification');
+            const toastTitle = document.getElementById('toastTitle');
+            let toastTimeout;
+
+            document.querySelectorAll('.function-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    // Եթե հղումը դեռ placeholder է (սկսվում է #-ով), ցույց տալ հուշում
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const cardTitle = link.closest('article').querySelector('h3').textContent;
+                        toastTitle.textContent = `«${cardTitle}»`;
+                        toast.classList.remove('translate-y-24', 'opacity-0');
+                        
+                        clearTimeout(toastTimeout);
+                        toastTimeout = setTimeout(() => {
+                            toast.classList.add('translate-y-24', 'opacity-0');
+                        }, 3200);
+                    }
+                });
+            });
+
+            // Սկզբնական մեկնարկ
+            resizeCanvas();
+        });
+    </script>
+</body>
+</html>
