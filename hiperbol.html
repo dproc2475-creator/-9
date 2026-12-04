@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="hy" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Հիպերբոլ | Ֆունկցիայի գրաֆիկը և տեղաշարժերը</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Armenian & Inter for crisp Armenian & Math typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean academic & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Armenian"', 'Inter', 'sans-serif'],
+                        math: ['Inter', '"Noto Sans Armenian"', 'sans-serif']
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#1e1b4b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for range sliders and math formatting */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 999px;
+            background: #e2e8f0;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -6px;
+            background-color: #4f46e5;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.45);
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+            background-color: #4338ca;
+        }
+        .fraction {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 4px;
+            font-weight: 700;
+        }
+        .fraction > span:first-child {
+            border-bottom: 2px solid currentColor;
+            padding: 0 6px 2px 6px;
+            line-height: 1.1;
+        }
+        .fraction > span:last-child {
+            padding: 2px 6px 0 6px;
+            line-height: 1.1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                
+                <!-- Main Page Back Button (Customizable Link) -->
+                <!-- ՈՒՇԱԴՐՈՒԹՅՈՒՆ. Գլխավոր էջի հղումը փոխելու համար փոխեք href="index.html" հատվածը -->
+                <a id="main-page-btn-top" data-home-link="true" href="index.html" 
+                   class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-sm font-semibold shadow-sm transition-all duration-200 hover:-translate-y-0.5 shrink-0">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Գլխավոր էջ</span>
+                </a>
+
+                <!-- Desktop Section Links -->
+                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-sm font-semibold text-slate-600">
+                    <a href="#theory" class="px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition">Բացատրություն</a>
+                    <a href="#interactive" class="px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition">Ինտերակտիվ գրաֆիկ</a>
+                    <a href="#examples" class="px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition">Օրինակներ</a>
+                    <a href="#real-life" class="px-3 py-2 rounded-lg hover:bg-indigo-50 hover:text-indigo-600 transition">Առօրյա կյանք</a>
+                    <a href="#quiz" class="px-3 py-2 rounded-lg bg-amber-50 text-amber-700 hover:bg-amber-100 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-gamepad"></i> Խաղային թեստ
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Մենյու"
+                        class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#theory" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Բացատրություն</a>
+            <a href="#interactive" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Ինտերակտիվ գրաֆիկ</a>
+            <a href="#examples" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Լուծված օրինակներ</a>
+            <a href="#real-life" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600">Առօրյա կյանք</a>
+            <a href="#quiz" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-amber-700 bg-amber-50">Խաղային թեստ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-indigo-950 via-indigo-900 to-slate-900 text-white py-16 sm:py-24">
+        <!-- Decorative SVG Hyperbola Curves in Background -->
+        <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 800 400" preserveAspectRatio="none">
+            <line x1="400" y1="0" x2="400" y2="400" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,6"/>
+            <line x1="0" y1="200" x2="800" y2="200" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,6"/>
+            <path d="M 415 10 Q 430 185 790 192" fill="none" stroke="#38bdf8" stroke-width="4"/>
+            <path d="M 385 390 Q 370 215 10 208" fill="none" stroke="#38bdf8" stroke-width="4"/>
+        </svg>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-semibold tracking-wide mb-6">
+                <i class="fa-solid fa-compass-drafting text-teal-300"></i>
+                Նախագծային աշխատանք • Ֆունկցիաների գրաֆիկներ
+            </span>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                Հիպերբոլ և նրա տեղաշարժերը<br class="hidden sm:inline">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 via-sky-300 to-indigo-200">
+                    կոորդինատային առանցքներով
+                </span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-indigo-100/90 leading-relaxed mb-8">
+                Բացահայտեք հակադարձ համեմատականության ֆունկցիայի գաղտնիքները, ուսումնասիրեք ասիմպտոտները, շարժեք գրաֆիկը հարթության վրա և ստուգեք ձեր գիտելիքները ինտերակտիվ խաղ-թեստի միջոցով։
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="#interactive" class="px-6 py-3.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold shadow-lg shadow-teal-500/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders"></i> Փորձել ինտերակտիվ գրաֆիկը
+                </a>
+                <a href="#theory" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 transition">
+                    Կարդալ տեսությունը
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+        <!-- SECTION 1: Detailed Mathematical Explanation -->
+        <section id="theory" class="scroll-mt-24 space-y-10">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Տեսական մաս</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Ի՞նչ է հիպերբոլը և ինչպե՞ս է այն տեղաշարժվում</h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                    Հիպերբոլը երկու անջատ ճյուղերից բաղկացած հարթ կոր է, որը հանդիսանում է հակադարձ համեմատականության ֆունկցիայի գրաֆիկը։
+                </p>
+            </div>
+
+            <!-- Formula Cards: Basic vs Shifted -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Basic Formula -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-lg">1</div>
+                        <h3 class="text-xl font-bold text-slate-900">Պարզագույն (ստանդարտ) տեսքը</h3>
+                    </div>
+                    <div class="bg-slate-900 text-white rounded-xl p-5 text-center text-2xl sm:text-3xl font-math my-4 shadow-inner">
+                        y = <span class="fraction text-teal-300"><span>k</span><span>x</span></span>
+                        <span class="text-sm font-normal text-slate-400 block mt-2">(որտեղ k ≠ 0)</span>
+                    </div>
+                    <ul class="space-y-3 text-slate-600 text-sm sm:text-base">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+                            <span><strong>Որոշման տիրույթը (D)՝</strong> բոլոր իրական թվերը, բացի զրոյից՝ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">x ≠ 0</code> (քանի որ 0-ի վրա բաժանել չի կարելի)։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+                            <span><strong>Արժեքների տիրույթը (E)՝</strong> բոլոր իրական թվերը, բացի զրոյից՝ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">y ≠ 0</code>։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+                            <span><strong>Ասիմպտոտներ՝</strong> կոորդինատային առանցքները (<code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">x = 0</code> և <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">y = 0</code>)։ Ճյուղերը անվերջ մոտենում են դրանց, բայց երբեք չեն հատում։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-circle-check text-teal-600 mt-1"></i>
+                            <span><strong>Համաչափություն՝</strong> գրաֆիկը համաչափ է կոորդինատների սկզբնակետի՝ <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold text-slate-800">(0; 0)</code> կետի նկատմամբ։</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Shifted Formula -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">2</div>
+                        <h3 class="text-xl font-bold text-slate-900">Տեղաշարժված հիպերբոլի տեսքը</h3>
+                    </div>
+                    <div class="bg-indigo-950 text-white rounded-xl p-5 text-center text-2xl sm:text-3xl font-math my-4 shadow-inner">
+                        y = <span class="fraction text-amber-300"><span>k</span><span>x − m</span></span> + <span class="text-teal-300 font-bold">n</span>
+                    </div>
+                    <ul class="space-y-3 text-slate-600 text-sm sm:text-base">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-arrows-left-right text-indigo-600 mt-1"></i>
+                            <span><strong>Հորիզոնական տեղաշարժ (m)՝</strong> գրաֆիկը տեղաշարժվում է Ox առանցքի երկայնքով <strong>m</strong> միավորով։ Ուշադրությո՛ւն նշանին. <code class="bg-indigo-50 text-indigo-900 px-1.5 py-0.5 rounded font-semibold">x − 2</code> նշանակում է 2 միավոր <strong>աջ</strong>, իսկ <code class="bg-indigo-50 text-indigo-900 px-1.5 py-0.5 rounded font-semibold">x + 2 = x − (−2)</code> նշանակում է 2 միավոր <strong>ձախ</strong>։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-arrows-up-down text-indigo-600 mt-1"></i>
+                            <span><strong>Ուղղահայաց տեղաշարժ (n)՝</strong> գրաֆիկը տեղաշարժվում է Oy առանցքի երկայնքով <strong>n</strong> միավորով՝ <code class="bg-indigo-50 text-indigo-900 px-1.5 py-0.5 rounded font-semibold">+ n</code> (n > 0) դեպքում՝ <strong>վերև</strong>, իսկ <code class="bg-indigo-50 text-indigo-900 px-1.5 py-0.5 rounded font-semibold">− n</code> դեպքում՝ <strong>ներքև</strong>։</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-crosshairs text-rose-600 mt-1"></i>
+                            <span><strong>Նոր ասիմպտոտներ և կենտրոն՝</strong> ուղղահայաց ասիմպտոտը՝ <code class="bg-rose-50 text-rose-800 px-1.5 py-0.5 rounded font-semibold">x = m</code>, հորիզոնականը՝ <code class="bg-rose-50 text-rose-800 px-1.5 py-0.5 rounded font-semibold">y = n</code>, իսկ համաչափության կենտրոնը՝ <code class="bg-rose-50 text-rose-800 px-1.5 py-0.5 rounded font-semibold">(m; n)</code>։</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Role of coefficient k -->
+            <div class="bg-gradient-to-r from-indigo-50 via-white to-teal-50 rounded-2xl p-6 sm:p-8 border border-indigo-100">
+                <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass-chart text-indigo-600"></i>
+                    Ինչպե՞ս է ազդում «k» գործակիցը գրաֆիկի վրա
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+                        <div class="text-teal-600 font-bold text-lg mb-1">Երբ k > 0 (դրական է)</div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Հիպերբոլի ճյուղերը գտնվում են <strong>I և III</strong> կոորդինատային քառորդներում (ասիմպտոտների նկատմամբ վերև-աջ և ներքև-ձախ)։ Ֆունկցիան <strong>նվազող է</strong> իր որոշման տիրույթի յուրաքանչյուր միջակայքում։
+                        </p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+                        <div class="text-rose-600 font-bold text-lg mb-1">Երբ k < 0 (բացասական է)</div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Հիպերբոլի ճյուղերը գտնվում են <strong>II և IV</strong> կոորդինատային քառորդներում (ասիմպտոտների նկատմամբ վերև-ձախ և ներքև-աջ)։ Ֆունկցիան <strong>աճող է</strong> իր որոշման տիրույթի յուրաքանչյուր միջակայքում։
+                        </p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl border border-slate-200/80 shadow-sm">
+                        <div class="text-indigo-600 font-bold text-lg mb-1">|k| մոդուլի մեծությունը</div>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Որքան մեծ է <strong>|k|</strong>-ն, այնքան հիպերբոլի ճյուղերը ավելի են <strong>հեռանում</strong> ասիմպտոտների հատման կենտրոնից (գրաֆիկը ավելի «լայն» է բացվում)։ Փոքր |k|-ի դեպքում ճյուղերը սեղմվում են առանցքներին։
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Interactive Graph Demonstration -->
+        <section id="interactive" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Ինտերակտիվ լաբորատորիա</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Փորձարկիր հիպերբոլի տեղաշարժերը կենդանի ռեժիմում</h2>
+                <p class="text-slate-600 mt-2 text-base">
+                    Շարժեք սահնակները (sliders)՝ փոխելու <strong>k</strong>, <strong>m</strong> և <strong>n</strong> պարամետրերը, և տեսեք, թե ինչպես են փոխվում գրաֆիկն ու ասիմպտոտները։
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Controls Panel -->
+                    <div class="lg:col-span-5 p-6 sm:p-8 bg-slate-50 border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col justify-between space-y-6">
+                        <div class="space-y-6">
+                            <!-- Live Formula Display -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 text-center shadow-md">
+                                <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Ընթացիկ ֆունկցիայի բանաձևը</div>
+                                <div id="live-formula" class="text-xl sm:text-2xl font-math font-bold text-teal-300 tracking-wide">
+                                    y = 4 / x
+                                </div>
+                            </div>
+
+                            <!-- Slider k -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="slider-k" class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Գործակից <span class="text-indigo-600 font-math">k</span> (ձգվածություն և նշան)
+                                    </label>
+                                    <span id="val-k" class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-800 font-math font-bold text-sm">4</span>
+                                </div>
+                                <input id="slider-k" type="range" min="-10" max="10" step="0.5" value="4" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-400 mt-1 font-math">
+                                    <span>-10</span>
+                                    <span>0 (չի թույլատրվում)</span>
+                                    <span>+10</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider m -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="slider-m" class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Տեղաշարժ Ox-ով <span class="text-rose-600 font-math">m</span> (աջ / ձախ)
+                                    </label>
+                                    <span id="val-m" class="px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-800 font-math font-bold text-sm">0</span>
+                                </div>
+                                <input id="slider-m" type="range" min="-6" max="6" step="0.5" value="0" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-400 mt-1 font-math">
+                                    <span>-6 (ձախ)</span>
+                                    <span>0</span>
+                                    <span>+6 (աջ)</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider n -->
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="slider-n" class="font-bold text-slate-800 text-sm sm:text-base">
+                                        Տեղաշարժ Oy-ով <span class="text-amber-600 font-math">n</span> (վերև / ներքև)
+                                    </label>
+                                    <span id="val-n" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800 font-math font-bold text-sm">0</span>
+                                </div>
+                                <input id="slider-n" type="range" min="-6" max="6" step="0.5" value="0" class="w-full">
+                                <div class="flex justify-between text-xs text-slate-400 mt-1 font-math">
+                                    <span>-6 (ներքև)</span>
+                                    <span>0</span>
+                                    <span>+6 (վերև)</span>
+                                </div>
+                            </div>
+
+                            <!-- Live Asymptotes & Domain Info -->
+                            <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+                                <div class="bg-rose-50 border border-rose-200/80 rounded-xl p-3">
+                                    <div class="text-rose-700 font-semibold">Ուղղահայաց ասիմպտոտ</div>
+                                    <div id="info-vasymp" class="font-math font-bold text-rose-950 text-base mt-0.5">x = 0</div>
+                                </div>
+                                <div class="bg-amber-50 border border-amber-200/80 rounded-xl p-3">
+                                    <div class="text-amber-700 font-semibold">Հորիզոնական ասիմպտոտ</div>
+                                    <div id="info-hasymp" class="font-math font-bold text-amber-950 text-base mt-0.5">y = 0</div>
+                                </div>
+                                <div class="col-span-2 bg-indigo-50 border border-indigo-200/80 rounded-xl p-3 flex items-center justify-between">
+                                    <span class="text-indigo-800 font-semibold">Համաչափության կենտրոն՝</span>
+                                    <span id="info-center" class="font-math font-bold text-indigo-950 text-base">(0 ; 0)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preset Quick Buttons -->
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Արագ օրինակներ՝</div>
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" onclick="applyPreset(4, 0, 0)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 text-xs font-semibold transition">
+                                    Ստանդարտ (y = 4/x)
+                                </button>
+                                <button type="button" onclick="applyPreset(6, 2, 1.5)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 text-xs font-semibold transition">
+                                    Աջ և վերև
+                                </button>
+                                <button type="button" onclick="applyPreset(-4, -2, 2)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 text-xs font-semibold transition">
+                                    Բացասական k
+                                </button>
+                                <button type="button" onclick="applyPreset(3, -3, -2)" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-indigo-500 hover:text-indigo-600 text-xs font-semibold transition">
+                                    Ձախ և ներքև
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Canvas Area -->
+                    <div class="lg:col-span-7 p-4 sm:p-6 flex flex-col items-center justify-center bg-white relative">
+                        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-slate-500 px-1">
+                            <div class="flex items-center gap-4">
+                                <span class="inline-flex items-center gap-1.5 font-medium">
+                                    <span class="w-3 h-1 bg-indigo-600 inline-block rounded"></span> Հիպերբոլի ճյուղեր
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 font-medium">
+                                    <span class="w-3 h-0.5 border-t-2 border-dashed border-rose-500 inline-block"></span> Ասիմպտոտներ
+                                </span>
+                            </div>
+                            <span>Մասշտաբ՝ -10-ից +10</span>
+                        </div>
+                        <div id="canvas-wrapper" class="w-full aspect-square max-h-[540px] rounded-2xl border border-slate-200 overflow-hidden bg-slate-50/40 shadow-inner">
+                            <canvas id="hyperbolaCanvas"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Worked Examples -->
+        <section id="examples" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-indigo-600 font-bold text-sm uppercase tracking-wider">Գործնական մաս</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Լուծված օրինակներ</h2>
+                <p class="text-slate-600 mt-2 text-base">
+                    Քայլ առ քայլ տեսնենք, թե ինչպես կառուցել հիպերբոլի գրաֆիկը և որոշել նրա հատկությունները։
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Example 1 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">Օրինակ 1 • Հիմնական</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
+                            Կառուցել <span class="font-math text-indigo-600">y = 6 / x</span> ֆունկցիայի գրաֆիկը
+                        </h3>
+                        <ol class="space-y-2.5 text-sm text-slate-600 list-decimal list-inside">
+                            <li>Քանի որ <strong class="text-slate-800">k = 6 > 0</strong>, գրաֆիկը գտնվում է <strong>I և III</strong> քառորդներում։</li>
+                            <li>Ասիմպտոտներն են՝ <strong class="text-slate-800">x = 0</strong> և <strong class="text-slate-800">y = 0</strong>։</li>
+                            <li>Ընտրում ենք հարմար կետեր I քառորդի համար՝
+                                <div class="mt-1.5 bg-slate-50 p-2.5 rounded-lg font-math text-xs text-slate-700 border border-slate-200">
+                                    x = 1 ⇒ y = 6 &nbsp;|&nbsp; x = 2 ⇒ y = 3<br>
+                                    x = 3 ⇒ y = 2 &nbsp;|&nbsp; x = 6 ⇒ y = 1
+                                </div>
+                            </li>
+                            <li>Համաչափորեն կառուցում ենք III քառորդի կետերը՝ <span class="font-math">(-1;-6), (-2;-3), (-3;-2), (-6;-1)</span> և միացնում սահուն կորով։</li>
+                        </ol>
+                    </div>
+                    <button type="button" onclick="jumpToGraph(6, 0, 0)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Դիտել գրաֆիկի վրա
+                    </button>
+                </article>
+
+                <!-- Example 2 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold mb-3">Օրինակ 2 • Տեղաշարժ</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
+                            Ուսումնասիրել <span class="font-math text-teal-700">y = -4 / (x + 2) + 3</span> ֆունկցիան
+                        </h3>
+                        <ol class="space-y-2.5 text-sm text-slate-600 list-decimal list-inside">
+                            <li>Գրենք ստանդարտ տեղաշարժված տեսքով՝ <span class="font-math font-semibold">y = -4 / (x − (−2)) + 3</span>։</li>
+                            <li>Հորիզոնական տեղաշարժը՝ <strong class="text-slate-800">m = -2</strong> (2 միավոր <strong>ձախ</strong>), ուղղահայացը՝ <strong class="text-slate-800">n = 3</strong> (3 միավոր <strong>վերև</strong>)։</li>
+                            <li>Ասիմպտոտներն են՝ <strong class="text-rose-600 font-math">x = -2</strong> և <strong class="text-amber-600 font-math">y = 3</strong>։</li>
+                            <li>Քանի որ <strong class="text-slate-800">k = -4 < 0</strong>, ճյուղերը գտնվում են նոր ասիմպտոտների II և IV քառորդներում։</li>
+                        </ol>
+                    </div>
+                    <button type="button" onclick="jumpToGraph(-4, -2, 3)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Դիտել գրաֆիկի վրա
+                    </button>
+                </article>
+
+                <!-- Example 3 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3">Օրինակ 3 • Հակադարձ խնդիր</span>
+                        <h3 class="text-lg font-bold text-slate-900 mb-3">
+                            Գտնել բանաձևը, եթե ասիմպտոտներն են <span class="font-math">x = 3, y = -1</span> և անցնում է <span class="font-math">(5; 1)</span> կետով
+                        </h3>
+                        <ol class="space-y-2.5 text-sm text-slate-600 list-decimal list-inside">
+                            <li>Ասիմպտոտներից ունենք՝ <strong class="text-slate-800">m = 3</strong> և <strong class="text-slate-800">n = -1</strong>։</li>
+                            <li>Բանաձևը ստանում է հետևյալ տեսքը՝ <span class="font-math font-semibold">y = k / (x − 3) − 1</span>։</li>
+                            <li>Տեղադրենք <span class="font-math">(5; 1)</span> կետի կոորդինատները՝
+                                <div class="mt-1.5 bg-slate-50 p-2.5 rounded-lg font-math text-xs text-slate-700 border border-slate-200">
+                                    1 = k / (5 − 3) − 1 ⇒ 2 = k / 2 ⇒ <strong>k = 4</strong>
+                                </div>
+                            </li>
+                            <li>Պատասխան՝ <strong class="text-indigo-700 font-math">y = 4 / (x − 3) − 1</strong>։</li>
+                        </ol>
+                    </div>
+                    <button type="button" onclick="jumpToGraph(4, 3, -1)" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Դիտել գրաֆիկի վրա
+                    </button>
+                </article>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Connection to Everyday Life -->
+        <section id="real-life" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-teal-600 font-bold text-sm uppercase tracking-wider">Մաթեմատիկան իրական կյանքում</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-1">Որտե՞ղ ենք հանդիպում հիպերբոլին առօրյայում</h2>
+                <p class="text-slate-600 mt-2 text-base">
+                    Ամեն անգամ, երբ երկու մեծությունների արտադրյալը հաստատուն է, նրանց միջև գործում է հիպերբոլի օրենքը։
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1: Speed and Time -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:-translate-y-1 transition duration-200">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Արագություն և ժամանակ</h3>
+                    <div class="inline-block px-2.5 py-1 rounded bg-slate-100 font-math text-xs font-bold text-indigo-700 mb-3">
+                        t = S / v
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Եթե Երևանից Գյումրի հեռավորությունը (S ≈ 120 կմ) հաստատուն է, ապա որքան արագ վարեք մեքենան (v), այնքան քիչ ժամանակ (t) կծախսեք ճանապարհին։ Արագությունը կրկնապատկելիս ժամանակը կիսվում է։
+                    </p>
+                </div>
+
+                <!-- Card 2: Physics Boyle-Mariotte -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:-translate-y-1 transition duration-200">
+                    <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Ֆիզիկա՝ Բոյլ-Մարիոտի օրենք</h3>
+                    <div class="inline-block px-2.5 py-1 rounded bg-slate-100 font-math text-xs font-bold text-teal-700 mb-3">
+                        P = const / V
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Հաստատուն ջերմաստիճանի դեպքում փակ անոթում գազի ճնշումը (P) հակադարձ համեմատական է նրա ծավալին (V)։ Սեղմելով մխոցը՝ ծավալը փոքրանում է, իսկ ճնշումն աճում հիպերբոլի կորով։
+                    </p>
+                </div>
+
+                <!-- Card 3: Teamwork & Productivity -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:-translate-y-1 transition duration-200">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Աշխատանքի բաժանում</h3>
+                    <div class="inline-block px-2.5 py-1 rounded bg-slate-100 font-math text-xs font-bold text-amber-700 mb-3">
+                        T = A / N
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Որոշակի ծավալի աշխատանք (A) կատարելու ժամանակը (T) հակադարձ համեմատական է հավասար արտադրողականությամբ աշխատող մարդկանց քանակին (N)։ 3 անգամ շատ աշխատողներ՝ 3 անգամ արագ արդյունք։
+                    </p>
+                </div>
+
+                <!-- Card 4: Architecture & Astronomy -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:-translate-y-1 transition duration-200">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-meteor"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Ճարտարապետություն և տիեզերք</h3>
+                    <div class="inline-block px-2.5 py-1 rounded bg-slate-100 font-math text-xs font-bold text-rose-700 mb-3">
+                        Հիպերբոլոիդ կառույցներ
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        ԱԷԿ-ների հովացման աշտարակները և հայտնի աշտարակները կառուցվում են հիպերբոլի պտտմամբ՝ նվազագույն նյութով առավելագույն ամրություն ստանալու համար։ Իսկ ոչ պարբերական գիսաստղերը շարժվում են հիպերբոլական ուղեծրով։
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Gamified Interactive Quiz -->
+        <section id="quiz" class="scroll-mt-24">
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl border border-indigo-800/40">
+                
+                <div class="max-w-3xl mx-auto">
+                    <!-- Quiz Header -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6 mb-8">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                                <i class="fa-solid fa-trophy"></i> Ինտերակտիվ մարտահրավեր
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Խաղային թեստ՝ «Հիպերբոլի գիտակ»</h2>
+                        </div>
+
+                        <!-- Score & Streak Badges -->
+                        <div class="flex items-center gap-3">
+                            <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/10 text-center">
+                                <div class="text-[11px] text-indigo-200 uppercase">Միավորներ</div>
+                                <div id="quiz-score" class="text-lg font-extrabold text-teal-300 font-math">0</div>
+                            </div>
+                            <div class="px-3.5 py-2 rounded-xl bg-white/10 border border-white/10 text-center">
+                                <div class="text-[11px] text-indigo-200 uppercase">Շարք (Streak)</div>
+                                <div id="quiz-streak" class="text-lg font-extrabold text-amber-300 font-math">0 🔥</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Body (Question Container) -->
+                    <div id="quiz-container">
+                        <!-- Progress Bar -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-xs text-indigo-200 mb-2">
+                                <span id="quiz-progress-text">Հարց 1 / 6</span>
+                                <span id="quiz-progress-pct">17%</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                                <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-teal-400 to-indigo-400 transition-all duration-300" style="width: 16.6%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Question Text -->
+                        <h3 id="quiz-question" class="text-lg sm:text-2xl font-bold leading-snug mb-6 text-white">
+                            Բեռնվում է հարցը...
+                        </h3>
+
+                        <!-- Answer Options -->
+                        <div id="quiz-options" class="space-y-3"></div>
+
+                        <!-- Explanation Feedback Box -->
+                        <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl border text-sm sm:text-base leading-relaxed"></div>
+
+                        <!-- Next Button -->
+                        <div class="mt-6 flex justify-end">
+                            <button id="quiz-next-btn" type="button" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold transition shadow-lg">
+                                Հաջորդ հարցը <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Final Result Screen -->
+                    <div id="quiz-result" class="hidden text-center py-6 space-y-6">
+                        <div id="result-badge-icon" class="w-20 h-20 mx-auto rounded-full bg-amber-400/20 border-2 border-amber-400 flex items-center justify-center text-4xl text-amber-300">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <div id="result-rank" class="text-amber-300 font-bold uppercase tracking-wider text-sm">Հիպերբոլի վարպետ</div>
+                            <h3 class="text-3xl sm:text-4xl font-extrabold mt-1">
+                                Դուք հավաքեցիք <span id="final-score" class="text-teal-300 font-math">60</span> / 60 միավոր
+                            </h3>
+                            <p id="result-message" class="text-indigo-200 max-w-lg mx-auto mt-3 text-base">
+                                Հիանալի արդյունք է։ Դուք գերազանց տիրապետում եք հիպերբոլի հատկություններին և տեղաշարժերին։
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+                            <button type="button" onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> Խաղալ կրկին
+                            </button>
+                            <a id="main-page-btn-quiz" data-home-link="true" href="index.html" class="px-6 py-3 rounded-xl bg-white text-slate-900 hover:bg-slate-100 font-bold transition">
+                                <i class="fa-solid fa-house mr-1.5"></i> Անցնել գլխավոր էջ
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Main Page Return Button -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 py-10 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-left">
+                <div class="text-white font-bold text-lg">Հիպերբոլ • Նախագծային աշխատանք</div>
+                <p class="text-sm mt-1">Ֆունկցիաների գրաֆիկները և դրանց տեղաշարժերը կոորդինատային առանցքներով</p>
+            </div>
+            
+            <!-- Bottom Main Page Button (Customizable Link) -->
+            <a id="main-page-btn-footer" data-home-link="true" href="index.html"
+               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-md transition">
+                <i class="fa-solid fa-house"></i>
+                <span>Վերադառնալ գլխավոր էջ</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic & Quiz Script -->
+    <script>
+        // ==========================================
+        // 1. Mobile Navigation Toggle
+        // ==========================================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // ==========================================
+        // 2. Interactive Hyperbola Graph (HTML5 Canvas)
+        // ==========================================
+        const canvas = document.getElementById('hyperbolaCanvas');
+        const ctx = canvas.getContext('2d');
+        const wrapper = document.getElementById('canvas-wrapper');
+
+        const sliderK = document.getElementById('slider-k');
+        const sliderM = document.getElementById('slider-m');
+        const sliderN = document.getElementById('slider-n');
+
+        const valK = document.getElementById('val-k');
+        const valM = document.getElementById('val-m');
+        const valN = document.getElementById('val-n');
+
+        const liveFormula = document.getElementById('live-formula');
+        const infoVasymp = document.getElementById('info-vasymp');
+        const infoHasymp = document.getElementById('info-hasymp');
+        const infoCenter = document.getElementById('info-center');
+
+        let lastValidK = 4;
+
+        function formatFormula(k, m, n) {
+            let denom = 'x';
+            if (m > 0) denom = `(x − ${m})`;
+            else if (m < 0) denom = `(x + ${Math.abs(m)})`;
+
+            let tail = '';
+            if (n > 0) tail = ` + ${n}`;
+            else if (n < 0) tail = ` − ${Math.abs(n)}`;
+
+            return `y = ${k} / ${denom}${tail}`;
+        }
+
+        function updateGraphState() {
+            let k = parseFloat(sliderK.value);
+            // Prevent k = 0 since k != 0 for a hyperbola
+            if (k === 0) {
+                k = lastValidK > 0 ? -0.5 : 0.5;
+                sliderK.value = k;
+            }
+            lastValidK = k;
+
+            const m = parseFloat(sliderM.value);
+            const n = parseFloat(sliderN.value);
+
+            valK.textContent = k > 0 ? `+${k}` : `${k}`;
+            valM.textContent = m > 0 ? `+${m}` : `${m}`;
+            valN.textContent = n > 0 ? `+${n}` : `${n}`;
+
+            liveFormula.textContent = formatFormula(k, m, n);
+            infoVasymp.textContent = `x = ${m}`;
+            infoHasymp.textContent = `y = ${n}`;
+            infoCenter.textContent = `(${m} ; ${n})`;
+
+            drawHyperbola(k, m, n);
+        }
+
+        function drawHyperbola(k, m, n) {
+            const rect = wrapper.getBoundingClientRect();
+            const dpr = window.devicePixelRatio || 1;
+            const size = Math.max(260, Math.floor(rect.width));
+
+            canvas.width = size * dpr;
+            canvas.height = size * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            const range = 10; // -10 to +10 on both axes
+            const scale = size / (range * 2);
+            const originX = size / 2;
+            const originY = size / 2;
+
+            const toPxX = x => originX + x * scale;
+            const toPxY = y => originY - y * scale;
+
+            // Clear background
+            ctx.clearRect(0, 0, size, size);
+
+            // 1. Draw Grid Lines
+            ctx.lineWidth = 1;
+            for (let i = -range; i <= range; i++) {
+                ctx.strokeStyle = i === 0 ? '#64748b' : '#e2e8f0';
+                // Vertical grid
+                ctx.beginPath();
+                ctx.moveTo(toPxX(i), 0);
+                ctx.lineTo(toPxX(i), size);
+                ctx.stroke();
+
+                // Horizontal grid
+                ctx.beginPath();
+                ctx.moveTo(0, toPxY(i));
+                ctx.lineTo(size, toPxY(i));
+                ctx.stroke();
+            }
+
+            // 2. Draw Main Coordinate Axes (Ox, Oy)
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 2;
+            // X-axis
+            ctx.beginPath();
+            ctx.moveTo(0, originY);
+            ctx.lineTo(size, originY);
+            ctx.stroke();
+            // Y-axis
+            ctx.beginPath();
+            ctx.moveTo(originX, 0);
+            ctx.lineTo(originX, size);
+            ctx.stroke();
+
+            // Axis Numbers & Labels
+            ctx.fillStyle = '#475569';
+            ctx.font = '600 11px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            for (let i = -8; i <= 8; i += 2) {
+                if (i === 0) continue;
+                ctx.fillText(i, toPxX(i), originY + 5);
+            }
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let i = -8; i <= 8; i += 2) {
+                if (i === 0) continue;
+                ctx.fillText(i, originX - 6, toPxY(i));
+            }
+            ctx.fillText('0', originX - 6, originY + 11);
+            ctx.font = 'bold 13px Inter, sans-serif';
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText('x', size - 10, originY - 12);
+            ctx.fillText('y', originX + 14, 12);
+
+            // 3. Draw Shifted Asymptotes (x = m and y = n)
+            ctx.save();
+            ctx.setLineDash([7, 5]);
+            ctx.lineWidth = 2;
+
+            // Vertical asymptote x = m
+            ctx.strokeStyle = '#e11d48'; // Rose-600
+            ctx.beginPath();
+            ctx.moveTo(toPxX(m), 0);
+            ctx.lineTo(toPxX(m), size);
+            ctx.stroke();
+
+            // Horizontal asymptote y = n
+            ctx.strokeStyle = '#d97706'; // Amber-600
+            ctx.beginPath();
+            ctx.moveTo(0, toPxY(n));
+            ctx.lineTo(size, toPxY(n));
+            ctx.stroke();
+            ctx.restore();
+
+            // Center point (m, n)
+            ctx.fillStyle = '#be123c';
+            ctx.beginPath();
+            ctx.arc(toPxX(m), toPxY(n), 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 4. Draw Hyperbola Branches (Left branch x < m, Right branch x > m)
+            ctx.strokeStyle = '#4f46e5'; // Indigo-600
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            const step = 0.03;
+            const epsilon = 0.04;
+
+            // Left branch: from -range to m - epsilon
+            ctx.beginPath();
+            let started = false;
+            for (let x = -range; x <= m - epsilon; x += step) {
+                const y = k / (x - m) + n;
+                if (y >= -range - 2 && y <= range + 2) {
+                    const px = toPxX(x);
+                    const py = toPxY(y);
+                    if (!started) {
+                        ctx.moveTo(px, py);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                } else {
+                    started = false;
+                }
+            }
+            ctx.stroke();
+
+            // Right branch: from m + epsilon to +range
+            ctx.beginPath();
+            started = false;
+            for (let x = m + epsilon; x <= range; x += step) {
+                const y = k / (x - m) + n;
+                if (y >= -range - 2 && y <= range + 2) {
+                    const px = toPxX(x);
+                    const py = toPxY(y);
+                    if (!started) {
+                        ctx.moveTo(px, py);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                } else {
+                    started = false;
+                }
+            }
+            ctx.stroke();
+        }
+
+        function applyPreset(k, m, n) {
+            sliderK.value = k;
+            sliderM.value = m;
+            sliderN.value = n;
+            updateGraphState();
+        }
+
+        function jumpToGraph(k, m, n) {
+            applyPreset(k, m, n);
+            document.getElementById('interactive').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        sliderK.addEventListener('input', updateGraphState);
+        sliderM.addEventListener('input', updateGraphState);
+        sliderN.addEventListener('input', updateGraphState);
+
+        window.addEventListener('resize', updateGraphState);
+        window.addEventListener('load', updateGraphState);
+
+        // ==========================================
+        // 3. Gamified Interactive Quiz
+        // ==========================================
+        const quizData = [
+            {
+                question: "Ո՞ր կոորդինատային քառորդներում է գտնվում y = -8 / x ֆունկցիայի գրաֆիկը։",
+                options: [
+                    "I և III քառորդներում",
+                    "II և IV քառորդներում",
+                    "Միայն I և II քառորդներում",
+                    "III և IV քառորդներում"
+                ],
+                correct: 1,
+                explanation: "Քանի որ k = -8 < 0 (բացասական է), հիպերբոլի ճյուղերը տեղակայված են II և IV կոորդինատային քառորդներում։"
+            },
+            {
+                question: "Ինչպե՞ս է տեղաշարժվում y = 5 / x գրաֆիկը, որպեսզի ստացվի y = 5 / (x − 4) ֆունկցիայի գրաֆիկը։",
+                options: [
+                    "4 միավոր դեպի ձախ",
+                    "4 միավոր դեպի վերև",
+                    "4 միավոր դեպի աջ",
+                    "4 միավոր դեպի ներքև"
+                ],
+                correct: 2,
+                explanation: "y = k / (x − m) բանաձևում m = 4 > 0, ուստի գրաֆիկը տեղաշարժվում է Ox առանցքով 4 միավոր դեպի աջ։"
+            },
+            {
+                question: "Որո՞նք են y = 3 / (x + 2) − 5 հիպերբոլի ասիմպտոտների հավասարումները։",
+                options: [
+                    "x = 2 և y = -5",
+                    "x = -2 և y = 5",
+                    "x = -2 և y = -5",
+                    "x = 5 և y = -2"
+                ],
+                correct: 2,
+                explanation: "Հայտարարը զրո է դառնում x = -2 դեպքում (ուղղահայաց ասիմպտոտ), իսկ ազատ անդամը ցույց է տալիս y = -5 հորիզոնական ասիմպտոտը։"
+            },
+            {
+                question: "Նշված կետերից ո՞րն է պատկանում y = 12 / x հիպերբոլին։",
+                options: [
+                    "A(3 ; 5)",
+                    "B(-2 ; 6)",
+                    "C(-4 ; -3)",
+                    "D(0 ; 12)"
+                ],
+                correct: 2,
+                explanation: "C(-4 ; -3) կետի կոորդինատները տեղադրելիս ստանում ենք՝ 12 / (-4) = -3, ինչը ճիշտ հավասարություն է։"
+            },
+            {
+                question: "Ավտոմեքենան պետք է անցնի 180 կմ ճանապարհ։ Ինչպե՞ս կփոխվի ծախսված ժամանակը, եթե արագությունը մեծացնենք 3 անգամ։",
+                options: [
+                    "Կմեծանա 3 անգամ",
+                    "Կփոքրանա 3 անգամ",
+                    "Կփոքրանա 9 անգամ",
+                    "Չի փոխվի"
+                ],
+                correct: 1,
+                explanation: "t = S / v բանաձևով ժամանակը և արագությունը հակադարձ համեմատական են. արագությունը 3 անգամ մեծացնելիս ժամանակը կփոքրանա 3 անգամ։"
+            },
+            {
+                question: "Ո՞ր կետն է հանդիսանում y = -6 / (x − 1) + 4 հիպերբոլի համաչափության կենտրոնը։",
+                options: [
+                    "(-1 ; 4)",
+                    "(1 ; -4)",
+                    "(4 ; 1)",
+                    "(1 ; 4)"
+                ],
+                correct: 3,
+                explanation: "Ասիմպտոտներն են x = 1 և y = 4, ուստի դրանց հատման կետը՝ (1 ; 4)-ը, հիպերբոլի համաչափության կենտրոնն է։"
+            }
+        ];
+
+        let currentQIndex = 0;
+        let score = 0;
+        let streak = 0;
+        let answered = false;
+
+        const qProgressText = document.getElementById('quiz-progress-text');
+        const qProgressPct = document.getElementById('quiz-progress-pct');
+        const qProgressBar = document.getElementById('quiz-progress-bar');
+        const qQuestion = document.getElementById('quiz-question');
+        const qOptions = document.getElementById('quiz-options');
+        const qFeedback = document.getElementById('quiz-feedback');
+        const qNextBtn = document.getElementById('quiz-next-btn');
+        const qScoreEl = document.getElementById('quiz-score');
+        const qStreakEl = document.getElementById('quiz-streak');
+
+        function renderQuestion() {
+            answered = false;
+            qFeedback.classList.add('hidden');
+            qNextBtn.classList.add('hidden');
+
+            const item = quizData[currentQIndex];
+            const total = quizData.length;
+            const pct = Math.round(((currentQIndex + 1) / total) * 100);
+
+            qProgressText.textContent = `Հարց ${currentQIndex + 1} / ${total}`;
+            qProgressPct.textContent = `${pct}%`;
+            qProgressBar.style.width = `${pct}%`;
+            qQuestion.textContent = item.question;
+
+            qOptions.innerHTML = '';
+            const letters = ['Ա', 'Բ', 'Գ', 'Դ'];
+
+            item.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/15 transition flex items-center gap-3.5 text-sm sm:text-base font-medium';
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center font-bold text-indigo-200 shrink-0">
+                        ${letters[idx]}
+                    </span>
+                    <span>${optText}</span>
+                `;
+                btn.addEventListener('click', () => handleAnswer(idx, btn));
+                qOptions.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIdx, selectedBtn) {
+            if (answered) return;
+            answered = true;
+
+            const item = quizData[currentQIndex];
+            const allButtons = qOptions.querySelectorAll('button');
+            const isCorrect = selectedIdx === item.correct;
+
+            allButtons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-white/15');
+                if (idx === item.correct) {
+                    btn.classList.remove('bg-white/5', 'border-white/15');
+                    btn.classList.add('bg-teal-500/25', 'border-teal-400', 'text-white');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('bg-white/5', 'border-white/15');
+                    btn.classList.add('bg-rose-500/25', 'border-rose-400', 'text-white');
+                }
+            });
+
+            if (isCorrect) {
+                score += 10;
+                streak += 1;
+                qFeedback.className = 'mt-6 p-4 rounded-2xl border border-teal-400/40 bg-teal-500/15 text-teal-100 text-sm sm:text-base leading-relaxed';
+                qFeedback.innerHTML = `<strong><i class="fa-solid fa-circle-check text-teal-300 mr-1.5"></i>Ճիշտ է (+10 միավոր)։</strong> ${item.explanation}`;
+            } else {
+                streak = 0;
+                qFeedback.className = 'mt-6 p-4 rounded-2xl border border-rose-400/40 bg-rose-500/15 text-rose-100 text-sm sm:text-base leading-relaxed';
+                qFeedback.innerHTML = `<strong><i class="fa-solid fa-circle-xmark text-rose-300 mr-1.5"></i>Սխալ է։</strong> ${item.explanation}`;
+            }
+
+            qScoreEl.textContent = score;
+            qStreakEl.textContent = `${streak} 🔥`;
+            qFeedback.classList.remove('hidden');
+            qNextBtn.classList.remove('hidden');
+            qNextBtn.innerHTML = currentQIndex === quizData.length - 1
+                ? 'Տեսնել արդյունքը <i class="fa-solid fa-flag-checkered ml-1.5"></i>'
+                : 'Հաջորդ հարցը <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+        }
+
+        function nextQuestion() {
+            currentQIndex++;
+            if (currentQIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showFinalResults();
+            }
+        }
+
+        function showFinalResults() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result');
+            resultBox.classList.remove('hidden');
+
+            document.getElementById('final-score').textContent = score;
+            const rankEl = document.getElementById('result-rank');
+            const msgEl = document.getElementById('result-message');
+
+            if (score === 60) {
+                rankEl.textContent = 'Անգերազանցելի • Հիպերբոլի վարպետ';
+                msgEl.textContent = 'Բացարձակ արդյունք՝ 60/60։ Դուք փայլուն կերպով յուրացրել եք հիպերբոլի բոլոր հատկությունները և տեղաշարժերը։';
+            } else if (score >= 40) {
+                rankEl.textContent = 'Գերազանց արդյունք • Հիպերբոլի գիտակ';
+                msgEl.textContent = 'Շատ լավ աշխատանք է։ Դուք վստահորեն կողմնորոշվում եք ասիմպտոտների և գրաֆիկի տեղաշարժերի հարցում։';
+            } else {
+                rankEl.textContent = 'Լավ փորձ • Շարունակիր ուսումնասիրել';
+                msgEl.textContent = 'Փորձեք ևս մեկ անգամ՝ օգտվելով վերևում գտնվող ինտերակտիվ գրաֆիկից, և անպայման կբարելավեք ձեր միավորները։';
+            }
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            score = 0;
+            streak = 0;
+            qScoreEl.textContent = '0';
+            qStreakEl.textContent = '0 🔥';
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Initialize Quiz on load
+        renderQuestion();
+    </script>
+</body>
+</html>
