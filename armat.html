@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>y = √x Ֆունկցիա • Քառակուսի արմատ և գրաֆիկի տեղաշարժեր</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts with Armenian Support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Armenian"', '"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Custom tactile range sliders */
+    input[type="range"].sqrt-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 10px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].sqrt-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #0d9488;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].sqrt-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #0f766e;
+    }
+
+    input[type="range"].sqrt-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #0d9488;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    /* Responsive Canvas Container */
+    .canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      max-height: 480px;
+    }
+
+    canvas#sqrtCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 1rem;
+      background: #ffffff;
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-teal-200 selection:text-teal-950">
+
+  <!-- 1. STICKY TOP NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md text-white border-b border-teal-800/40 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Page Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-md">
+          √x
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+            y = √x Ֆունկցիա
+          </span>
+          <span class="text-[11px] text-teal-300 font-medium">Նախագծային աշխատանք</span>
+        </div>
+      </div>
+
+      <!-- Quick Navigation Links -->
+      <div class="hidden md:flex items-center gap-1.5 text-sm font-medium">
+        <a href="#theory" class="px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">Տեսություն</a>
+        <a href="#examples" class="px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">Օրինակներ</a>
+        <a href="#interactive" class="px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">Ինտերակտիվ գրաֆիկ</a>
+        <a href="#real-life" class="px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">Առօրյա կյանք</a>
+        <a href="#quiz" class="px-3 py-2 rounded-xl text-slate-200 hover:text-white hover:bg-white/10 transition">Խաղային թեստ</a>
+      </div>
+
+      <!-- Prominent Home Button (Easy-to-replace href) -->
+      <div class="flex items-center gap-2">
+        <a
+          href="#"
+          id="home-btn"
+          onclick="handleHomeClick(event)"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-md shadow-emerald-500/25 transition"
+        >
+          <span>🏠 Գլխավոր էջ</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Quick Jump Strip -->
+    <div class="md:hidden border-t border-white/10 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium text-slate-200">
+      <a href="#theory" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10">Տեսություն</a>
+      <a href="#examples" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10">Օրինակներ</a>
+      <a href="#interactive" class="shrink-0 px-2.5 py-1 rounded-lg bg-teal-600/60 text-white">Գրաֆիկ</a>
+      <a href="#real-life" class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10">Առօրյա կյանք</a>
+      <a href="#quiz" class="shrink-0 px-2.5 py-1 rounded-lg bg-emerald-600/60 text-white">Թեստ</a>
+    </div>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <header class="relative bg-gradient-to-br from-slate-950 via-teal-950 to-slate-900 text-white border-b border-teal-800/40 overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 opacity-25">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500 blur-3xl"></div>
+      <div class="absolute -bottom-28 -left-24 w-96 h-96 rounded-full bg-cyan-500 blur-3xl"></div>
+    </div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/15 border border-teal-400/30 text-teal-200 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Ֆունկցիաների գրաֆիկներ և կոորդինատային տեղաշարժեր</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Քառակուսի արմատ ֆունկցիան (<span class="text-emerald-300">y = √x</span>) և նրա գրաֆիկի տեղաշարժերը
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+            Այս էջում կծանոթանաք <strong class="text-white">y = √x</strong> ֆունկցիայի հատկություններին, կտեսնեք, թե ինչպես է պարաբոլի վերին ճյուղը տեղաշարժվում կոորդինատային առանցքներով՝ <span class="font-mono bg-white/10 px-2 py-0.5 rounded-md text-emerald-200">y = √(x - a) + k</span> տեսքով, կփորձարկեք ինտերակտիվ գրաֆիկը և կանցնեք խաղային թեստ։
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#interactive" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-950/50 transition">
+              Փորձարկել գրաֆիկը →
+            </a>
+            <a href="#quiz" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition">
+              Սկսել խաղային թեստը
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Key Formula Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 shadow-2xl space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Ընդհանուր տեղաշարժված տեսք</div>
+            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-center py-4 px-4 rounded-2xl bg-slate-950/70 border border-teal-400/20 text-emerald-300">
+              y = √(x - a) + k
+            </div>
+            <div class="space-y-2.5 text-sm text-slate-200">
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span><strong class="text-white">Սկզբնակետը (գագաթը).</strong> <span class="font-mono text-emerald-200">(0; 0)</span> կետից տեղափոխվում է <span class="font-mono text-amber-300 font-bold">(a; k)</span> կետ։</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Որոշման տիրույթը.</strong> <span class="font-mono text-cyan-200">D(y) = [a; +∞)</span> (արմատատակ արտահայտությունը՝ <span class="font-mono">x - a ≥ 0</span>)։</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="mt-1.5 w-2.5 h-2.5 rounded-full bg-amber-300 shrink-0"></span>
+                <span><strong class="text-white">Արժեքների բազմությունը.</strong> <span class="font-mono text-amber-200">E(y) = [k; +∞)</span>։</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20">
+
+    <!-- 2. EXPLANATORY SECTION (y = √x & Shift Rules) -->
+    <section id="theory" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Բաժին 1 • Տեսական հիմունքներ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          y = √x ֆունկցիայի սահմանումը, հատկությունները և տեղաշարժերը
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl leading-relaxed">
+          <strong class="text-slate-900">y = √x</strong> ֆունկցիան յուրաքանչյուր ոչ բացասական <span class="font-mono font-semibold">x</span> թվի համապատասխանեցնում է նրա թվաբանական քառակուսի արմատը։ Նրա գրաֆիկը <span class="font-mono">x = y²</span> պարաբոլի վերին ճյուղն է (<span class="font-mono">y ≥ 0</span>), որը սկսվում է <span class="font-mono">(0; 0)</span> կետից և սահուն աճում է դեպի աջ ու վեր։
+        </p>
+      </div>
+
+      <!-- Properties Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-teal-50 text-teal-700 font-mono font-bold text-sm mb-3">
+            D(y) = [0; +∞)
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Որոշման տիրույթ</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Իրական թվերի բազմությունում բացասական թվից քառակուսի արմատ գոյություն չունի, ուստի <strong class="text-slate-900 font-mono">x ≥ 0</strong>։
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-emerald-50 text-emerald-700 font-mono font-bold text-sm mb-3">
+            E(y) = [0; +∞)
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Արժեքների բազմություն</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Թվաբանական քառակուսի արմատը միշտ ոչ բացասական է, հետևաբար ֆունկցիայի արժեքները՝ <strong class="text-slate-900 font-mono">y ≥ 0</strong>։
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-sky-50 text-sky-700 font-mono font-bold text-sm mb-3">
+            Սկզբնակետ՝ (0; 0)
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Զրոները և փոքրագույն արժեքը</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Ֆունկցիայի միակ զրոն <strong class="text-slate-900 font-mono">x = 0</strong>-ն է (<span class="font-mono">y(0) = 0</span>)։ Այդ կետում ֆունկցիան ընդունում է իր փոքրագույն <strong class="text-slate-900">0</strong> արժեքը։
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-indigo-50 text-indigo-700 font-mono font-bold text-sm mb-3">
+            Աճում է [0; +∞)-ում
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Մոնոտոնություն</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Ողջ որոշման տիրույթում ֆունկցիան խիստ <strong class="text-slate-900">աճող</strong> է. եթե <span class="font-mono">0 ≤ x₁ &lt; x₂</span>, ապա <span class="font-mono">√x₁ &lt; √x₂</span>։
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-amber-50 text-amber-800 font-mono font-bold text-sm mb-3">
+            y &gt; 0, երբ x ∈ (0; +∞)
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Նշանապահպանման միջակայք</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Բոլոր <strong class="text-slate-900 font-mono">x &gt; 0</strong> արժեքների դեպքում գրաֆիկը գտնվում է <span class="font-mono">Ox</span> առանցքից վերև (I քառորդում)։ Բացասական արժեքներ չի ընդունում։
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-md transition">
+          <div class="inline-flex items-center justify-center px-3 py-1 rounded-xl bg-rose-50 text-rose-700 font-mono font-bold text-sm mb-3">
+            Առանց ասիմպտոտների
+          </div>
+          <h3 class="font-bold text-slate-900 text-base">Անսահմանափակ աճ</h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">
+            Երբ <span class="font-mono">x → +∞</span>, գրաֆիկը դանդաղ, բայց անսահմանափակ աճում է (<span class="font-mono">y → +∞</span>)՝ առանց սահմանափակող ուղիղների։
+          </p>
+        </div>
+      </div>
+
+      <!-- Shift Rules Table / Cards -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <h3 class="text-xl font-extrabold text-slate-900">Գրաֆիկի տեղաշարժերի կանոնները կոորդինատային առանցքներով</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            Երբ բազային <span class="font-mono font-semibold">y = √x</span> բանաձևին ավելացնում ենք <span class="font-mono font-semibold">a</span> և <span class="font-mono font-semibold">k</span> պարամետրերը, գրաֆիկի կորության ձևը չի փոխվում, փոխվում է միայն նրա դիրքը հարթության վրա։
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Vertical Shift -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800">1. Ուղղահայաց տեղաշարժ</span>
+            <div class="text-xl font-extrabold font-mono text-slate-900">y = √x + k</div>
+            <ul class="text-sm text-slate-600 space-y-1.5 leading-relaxed">
+              <li>• Եթե <strong class="text-teal-700">k &gt; 0</strong>՝ գրաֆիկը տեղաշարժվում է <strong class="text-slate-900">k</strong> միավոր <strong>վեր</strong>։</li>
+              <li>• Եթե <strong class="text-rose-700">k &lt; 0</strong>՝ գրաֆիկը տեղաշարժվում է <strong class="text-slate-900">|k|</strong> միավոր <strong>վար</strong>։</li>
+              <li>• Սկզբնակետը՝ <span class="font-mono font-bold text-slate-900">(0; k)</span>։</li>
+            </ul>
+          </div>
+
+          <!-- Horizontal Shift -->
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-2.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800">2. Հորիզոնական տեղաշարժ</span>
+            <div class="text-xl font-extrabold font-mono text-slate-900">y = √(x - a)</div>
+            <ul class="text-sm text-slate-600 space-y-1.5 leading-relaxed">
+              <li>• Եթե <strong class="text-sky-700">a &gt; 0</strong> (<span class="font-mono">√(x - 2)</span>)՝ տեղաշարժ <strong class="text-slate-900">a</strong> միավոր <strong>աջ</strong>։</li>
+              <li>• Եթե <strong class="text-purple-700">a &lt; 0</strong> (<span class="font-mono">√(x + 2)</span>)՝ տեղաշարժ <strong class="text-slate-900">|a|</strong> միավոր <strong>ձախ</strong>։</li>
+              <li>• Սկզբնակետը՝ <span class="font-mono font-bold text-slate-900">(a; 0)</span>։</li>
+            </ul>
+          </div>
+
+          <!-- Combined Shift -->
+          <div class="rounded-2xl bg-gradient-to-br from-teal-50 to-emerald-50 border border-teal-200 p-5 space-y-2.5">
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-600 text-white">3. Համակցված տեղաշարժ</span>
+            <div class="text-xl font-extrabold font-mono text-slate-900">y = √(x - a) + k</div>
+            <ul class="text-sm text-slate-700 space-y-1.5 leading-relaxed">
+              <li>• Հորիզոնական տեղաշարժ՝ <strong class="text-slate-900">a</strong> միավորով, ուղղահայաց՝ <strong class="text-slate-900">k</strong> միավորով։</li>
+              <li>• Նոր սկզբնակետը՝ <span class="font-mono font-extrabold text-teal-900">(a; k)</span>։</li>
+              <li>• <span class="font-mono font-semibold">D(y) = [a; +∞)</span>, <span class="font-mono font-semibold">E(y) = [k; +∞)</span>։</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORKED EXAMPLES SECTION -->
+    <section id="examples" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Բաժին 2 • Գործնական վերլուծություն</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Կոնկրետ օրինակների վերլուծություն
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">
+          Գրաֆիկը ճշգրիտ կառուցելու համար հարմար է ընտրել այնպիսի <span class="font-mono font-semibold">x</span> արժեքներ, որոնց դեպքում արմատատակ <span class="font-mono font-semibold">x - a</span> արտահայտությունը հավասարվում է լրիվ քառակուսիների՝ <span class="font-mono font-semibold text-teal-700">0, 1, 4, 9</span>։
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Example 1: y = √(x - 2) -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-bold">Օրինակ 1 • Աջ տեղաշարժ</span>
+              <span class="font-mono text-xs text-slate-500">a = 2, k = 0</span>
+            </div>
+            <h3 class="text-2xl font-extrabold font-mono text-slate-900">y = √(x - 2)</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Համեմատելով <span class="font-mono">y = √(x - a) + k</span> տեսքի հետ՝ ստանում ենք <strong class="text-slate-900 font-mono">a = 2</strong> և <strong class="text-slate-900 font-mono">k = 0</strong>։ Բազային գրաֆիկը տեղաշարժվում է <strong class="text-sky-700">2 միավոր դեպի աջ</strong>։
+            </p>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-100">
+              <div><strong class="text-slate-800">Սկզբնակետ՝</strong> <span class="font-mono font-bold text-teal-700">(2; 0)</span></div>
+              <div><strong class="text-slate-800">Որոշման տիրույթ՝</strong> <span class="font-mono">x - 2 ≥ 0 ⇒ D(y) = [2; +∞)</span></div>
+              <div><strong class="text-slate-800">Արժեքների բազմություն՝</strong> <span class="font-mono">E(y) = [0; +∞)</span></div>
+            </div>
+
+            <!-- Reference Points Table (x - a = 0, 1, 4, 9) -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="py-2 px-2 border-b border-r border-slate-200">x - 2</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">0</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">1</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">4</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono">9</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white">
+                    <th class="py-2 px-2 border-b border-r border-slate-200 bg-slate-50 text-slate-800">x</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">2</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">3</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">6</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono font-bold">11</td>
+                  </tr>
+                  <tr class="text-teal-700 font-extrabold bg-teal-50/40">
+                    <th class="py-2 px-2 border-r border-slate-200 bg-slate-50 text-slate-800">y</th>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">0</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">1</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">2</td>
+                    <td class="py-2 px-2 font-mono">3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="setGraphParams(2, 0, 'Օրինակ 1՝ y = √(x - 2) (2 միավոր աջ)')"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer"
+            >
+              Ցուցադրել գրաֆիկում
+            </button>
+          </div>
+        </article>
+
+        <!-- Example 2: y = √x + 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Օրինակ 2 • Վեր տեղաշարժ</span>
+              <span class="font-mono text-xs text-slate-500">a = 0, k = 3</span>
+            </div>
+            <h3 class="text-2xl font-extrabold font-mono text-slate-900">y = √x + 3</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Այստեղ <strong class="text-slate-900 font-mono">a = 0</strong> և <strong class="text-slate-900 font-mono">k = 3</strong>։ Գրաֆիկը բարձրանում է <strong class="text-emerald-700">3 միավոր դեպի վեր</strong> <span class="font-mono">Oy</span> առանցքով՝ պահպանելով որոշման տիրույթը։
+            </p>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-100">
+              <div><strong class="text-slate-800">Սկզբնակետ՝</strong> <span class="font-mono font-bold text-teal-700">(0; 3)</span></div>
+              <div><strong class="text-slate-800">Որոշման տիրույթ՝</strong> <span class="font-mono">x ≥ 0 ⇒ D(y) = [0; +∞)</span></div>
+              <div><strong class="text-slate-800">Արժեքների բազմություն՝</strong> <span class="font-mono">E(y) = [3; +∞)</span></div>
+            </div>
+
+            <!-- Reference Points Table (x - a = 0, 1, 4, 9) -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="py-2 px-2 border-b border-r border-slate-200">x - 0</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">0</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">1</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">4</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono">9</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white">
+                    <th class="py-2 px-2 border-b border-r border-slate-200 bg-slate-50 text-slate-800">x</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">0</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">1</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">4</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono font-bold">9</td>
+                  </tr>
+                  <tr class="text-teal-700 font-extrabold bg-teal-50/40">
+                    <th class="py-2 px-2 border-r border-slate-200 bg-slate-50 text-slate-800">y</th>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">3</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">4</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">5</td>
+                    <td class="py-2 px-2 font-mono">6</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="setGraphParams(0, 3, 'Օրինակ 2՝ y = √x + 3 (3 միավոր վեր)')"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer"
+            >
+              Ցուցադրել գրաֆիկում
+            </button>
+          </div>
+        </article>
+
+        <!-- Example 3: y = √(x + 1) - 2 -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+          <div class="p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold">Օրինակ 3 • Ձախ և վար</span>
+              <span class="font-mono text-xs text-slate-500">a = -1, k = -2</span>
+            </div>
+            <h3 class="text-2xl font-extrabold font-mono text-slate-900">y = √(x + 1) - 2</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Քանի որ <span class="font-mono">x + 1 = x - (-1)</span>, ունենք <strong class="text-slate-900 font-mono">a = -1</strong> և <strong class="text-slate-900 font-mono">k = -2</strong>։ Գրաֆիկը տեղաշարժվում է <strong class="text-purple-700">1 միավոր ձախ</strong> և <strong class="text-purple-700">2 միավոր վար</strong>։
+            </p>
+
+            <div class="bg-slate-50 rounded-xl p-3.5 text-xs space-y-1.5 border border-slate-100">
+              <div><strong class="text-slate-800">Սկզբնակետ՝</strong> <span class="font-mono font-bold text-teal-700">(-1; -2)</span></div>
+              <div><strong class="text-slate-800">Որոշման տիրույթ՝</strong> <span class="font-mono">x + 1 ≥ 0 ⇒ D(y) = [-1; +∞)</span></div>
+              <div><strong class="text-slate-800">Արժեքների բազմություն՝</strong> <span class="font-mono">E(y) = [-2; +∞)</span></div>
+            </div>
+
+            <!-- Reference Points Table (x - a = x + 1 = 0, 1, 4, 9) -->
+            <div class="overflow-x-auto rounded-xl border border-slate-200">
+              <table class="w-full text-center text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-slate-700 font-bold">
+                  <tr>
+                    <th class="py-2 px-2 border-b border-r border-slate-200">x + 1</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">0</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">1</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono">4</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono">9</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="bg-white">
+                    <th class="py-2 px-2 border-b border-r border-slate-200 bg-slate-50 text-slate-800">x</th>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">-1</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">0</td>
+                    <td class="py-2 px-2 border-b border-r border-slate-200 font-mono font-bold">3</td>
+                    <td class="py-2 px-2 border-b border-slate-200 font-mono font-bold">8</td>
+                  </tr>
+                  <tr class="text-teal-700 font-extrabold bg-teal-50/40">
+                    <th class="py-2 px-2 border-r border-slate-200 bg-slate-50 text-slate-800">y</th>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">-2</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">-1</td>
+                    <td class="py-2 px-2 border-r border-slate-200 font-mono">0</td>
+                    <td class="py-2 px-2 font-mono">1</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="setGraphParams(-1, -2, 'Օրինակ 3՝ y = √(x + 1) - 2 (1 ձախ, 2 վար)')"
+              class="w-full py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold transition cursor-pointer"
+            >
+              Ցուցադրել գրաֆիկում
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE GRAPHER CANVAS -->
+    <section id="interactive" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Բաժին 3 • Ինտերակտիվ լաբորատորիա</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Ինտերակտիվ գրաֆիկական ցուցադրություն
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">
+          Շարժեք <strong class="text-slate-900">a</strong> և <strong class="text-slate-900">k</strong> սահիկները և հետևեք, թե ինչպես է <span class="font-mono font-semibold text-teal-700">y = √(x - a) + k</span> ճյուղը տեղաշարժվում հիմնական <span class="font-mono text-slate-700">y = √x</span> կետագծային գրաֆիկի համեմատ։
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+        <!-- Left: Interactive Coordinate Plane Canvas -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="graphStatusBadge" class="text-xs sm:text-sm font-bold text-teal-800 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full">
+              Ռեժիմ՝ Բազային y = √x
+            </span>
+            <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 border-t-2 border-dashed border-slate-400 inline-block"></span>
+                <span>y = √x (հիմնական)</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-4 h-1 rounded bg-teal-600 inline-block"></span>
+                <span>y = √(x - a) + k</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                <span>Սկզբնակետ (a; k)</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="canvas-box border border-slate-200 rounded-2xl shadow-inner overflow-hidden">
+            <canvas id="sqrtCanvas"></canvas>
+          </div>
+
+          <p class="text-xs text-slate-500 text-center">
+            Կոորդինատային հարթությունը ընդգրկում է <span class="font-mono">x ∈ [-8, 12]</span> և <span class="font-mono">y ∈ [-7, 8]</span> միջակայքերը՝ 1 միավոր քայլով ցանցով։
+          </p>
+        </div>
+
+        <!-- Right: Sliders & Dynamic Mathematical Readout -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Live Formula & Properties Card -->
+          <div class="bg-slate-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Ընթացիկ ֆունկցիայի բանաձևը</div>
+            <div id="liveFormulaDisplay" class="text-2xl sm:text-3xl font-extrabold font-mono text-emerald-300 py-1">
+              y = √x
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-white/10 text-sm">
+              <div class="bg-white/5 rounded-2xl p-3">
+                <div class="text-[11px] text-amber-300 font-semibold">Սկզբնակետ</div>
+                <div id="liveStartPoint" class="font-mono font-extrabold text-base mt-0.5 text-white">(0; 0)</div>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-3">
+                <div class="text-[11px] text-cyan-300 font-semibold">Որոշման տիրույթ</div>
+                <div id="liveDomainDisplay" class="font-mono font-bold text-sm mt-0.5 text-white">[0; +∞)</div>
+              </div>
+              <div class="bg-white/5 rounded-2xl p-3">
+                <div class="text-[11px] text-emerald-300 font-semibold">Արժեքների բազմ.</div>
+                <div id="liveRangeDisplay" class="font-mono font-bold text-sm mt-0.5 text-white">[0; +∞)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Card -->
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-6">
+            <!-- Parameter a slider (-6 to +6) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="paramASlider" class="text-sm font-extrabold text-slate-800">
+                  Հորիզոնական տեղաշարժ (<span class="font-mono text-teal-700">a</span>)
+                </label>
+                <span id="paramAValue" class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl bg-teal-50 text-teal-800 border border-teal-200">
+                  0
+                </span>
+              </div>
+              <input
+                id="paramASlider"
+                type="range"
+                min="-6"
+                max="6"
+                step="0.5"
+                value="0"
+                class="w-full sqrt-slider"
+              />
+              <div class="flex justify-between text-xs text-slate-400 font-mono">
+                <span>-6 (ձախ)</span>
+                <span>0</span>
+                <span>+6 (աջ)</span>
+              </div>
+              <p id="paramADesc" class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl">
+                Հորիզոնական տեղաշարժ չկա (a = 0)։
+              </p>
+            </div>
+
+            <!-- Parameter k slider (-5 to +5) -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label for="paramKSlider" class="text-sm font-extrabold text-slate-800">
+                  Ուղղահայաց տեղաշարժ (<span class="font-mono text-emerald-700">k</span>)
+                </label>
+                <span id="paramKValue" class="font-mono font-extrabold text-sm px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  0
+                </span>
+              </div>
+              <input
+                id="paramKSlider"
+                type="range"
+                min="-5"
+                max="5"
+                step="0.5"
+                value="0"
+                class="w-full sqrt-slider"
+              />
+              <div class="flex justify-between text-xs text-slate-400 font-mono">
+                <span>-5 (վար)</span>
+                <span>0</span>
+                <span>+5 (վեր)</span>
+              </div>
+              <p id="paramKDesc" class="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-xl">
+                Ուղղահայաց տեղաշարժ չկա (k = 0)։
+              </p>
+            </div>
+
+            <!-- Reset & Preset Buttons -->
+            <div class="pt-2 space-y-2.5">
+              <button
+                type="button"
+                onclick="setGraphParams(0, 0, 'Վերականգնված՝ բազային y = √x')"
+                class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold shadow-sm transition cursor-pointer"
+              >
+                Վերականգնել (a = 0, k = 0)
+              </button>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  onclick="setGraphParams(2, 0, 'Օրինակ 1՝ y = √(x - 2)')"
+                  class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
+                >
+                  √(x - 2)
+                </button>
+                <button
+                  type="button"
+                  onclick="setGraphParams(0, 3, 'Օրինակ 2՝ y = √x + 3')"
+                  class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
+                >
+                  √x + 3
+                </button>
+                <button
+                  type="button"
+                  onclick="setGraphParams(-1, -2, 'Օրինակ 3՝ y = √(x + 1) - 2')"
+                  class="py-2 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition cursor-pointer"
+                >
+                  √(x+1) - 2
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. REAL-LIFE CONNECTIONS SECTION -->
+    <section id="real-life" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Բաժին 4 • Գործնական կիրառություններ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Քառակուսի արմատ ֆունկցիան առօրյա կյանքում
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">
+          Քառակուսի արմատի կախվածությունը հանդիպում է ֆիզիկայում, շինարարության, ճանապարհային անվտանգության և չափումների մեջ։ Ահա 4 վառ օրինակ։
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Card 1: Free Fall Time -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center text-2xl">
+                🪂
+              </span>
+              <span class="font-mono font-bold text-sm px-3 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
+                t = √(2h / g)
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">1. Ազատ անկման ժամանակը և բարձրությունը</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Երբ մարմինն ազատ ընկնում է <strong class="text-slate-900 font-mono">h</strong> բարձրությունից, անկման ժամանակը ուղիղ համեմատական է բարձրության քառակուսի արմատին։ Եթե բարձրությունը մեծացնենք <strong class="text-slate-900">4 անգամ</strong>, անկման ժամանակը կմեծանա ընդամենը <strong class="text-slate-900">2 անգամ</strong>։
+            </p>
+          </div>
+          <div class="text-xs text-sky-900 bg-sky-50/80 border border-sky-100 rounded-xl p-3">
+            <strong>Տեղաշարժի կապը.</strong> Եթե առարկան նետվում է <span class="font-mono">h₀</span> բարձրությամբ հարթակից, բարձրության տարբերությունը դառնում է <span class="font-mono">h - h₀</span>՝ հորիզոնական տեղաշարժ առանցքով։
+          </div>
+        </div>
+
+        <!-- Card 2: Square Plot Side Length -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">
+                📐
+              </span>
+              <span class="font-mono font-bold text-sm px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                a = √S
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">2. Քառակուսի հողամասի կամ սենյակի կողմը</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Եթե հայտնի է քառակուսաձև սենյակի, սալիկի կամ այգու <strong class="text-slate-900 font-mono">S</strong> մակերեսը, ապա նրա կողմի երկարությունը հաշվվում է <strong class="text-slate-900 font-mono">a = √S</strong> բանաձևով։ Օրինակ՝ <span class="font-mono">36 մ²</span> մակերեսով սենյակի կողմը <span class="font-mono">6 մ</span> է։
+            </p>
+          </div>
+          <div class="text-xs text-emerald-900 bg-emerald-50/80 border border-emerald-100 rounded-xl p-3">
+            <strong>Տեղաշարժի կապը.</strong> Եթե հողամասի եզրին ավելացվում է <span class="font-mono">k</span> մետր լայնությամբ արահետ, ընդհանուր երկարությունը դառնում է <span class="font-mono">L = √S + k</span>։
+          </div>
+        </div>
+
+        <!-- Card 3: Braking Distance & Speed -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-2xl">
+                🚗
+              </span>
+              <span class="font-mono font-bold text-sm px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200">
+                v = √(2μgd)
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">3. Ավտոմեքենայի արագության հաշվարկ արգելակման հետքով</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Ճանապարհային փորձագետները կարող են որոշել մեքենայի նախնական <strong class="text-slate-900 font-mono">v</strong> արագությունը ասֆալտի վրա մնացած <strong class="text-slate-900 font-mono">d</strong> արգելակման հետքի երկարությամբ՝ քանի որ արագությունը համեմատական է <span class="font-mono">√d</span>-ին։
+            </p>
+          </div>
+          <div class="text-xs text-amber-950 bg-amber-50/80 border border-amber-100 rounded-xl p-3">
+            <strong>Ինչո՞ւ է կարևոր.</strong> Երբ արագությունը աճում է <span class="font-mono">√2 ≈ 1.41</span> անգամ, արգելակման ճանապարհը կրկնապատկվում է։
+          </div>
+        </div>
+
+        <!-- Card 4: Pendulum Period -->
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">
+                🕰️
+              </span>
+              <span class="font-mono font-bold text-sm px-3 py-1 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200">
+                T = 2π√(l / g)
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">4. Ճոճանակի տատանման պարբերությունը</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Մաթեմատիկական ճոճանակի մեկ լրիվ տատանման <strong class="text-slate-900 font-mono">T</strong> ժամանակը կախված է թելի <strong class="text-slate-900 font-mono">l</strong> երկարության քառակուսի արմատից։ Թելը <strong class="text-slate-900">9 անգամ</strong> երկարացնելիս ճոճանակը կտատանվի <strong class="text-slate-900">3 անգամ</strong> ավելի դանդաղ։
+            </p>
+          </div>
+          <div class="text-xs text-indigo-950 bg-indigo-50/80 border border-indigo-100 rounded-xl p-3">
+            <strong>Կիրառություն.</strong> Այս օրինաչափությամբ են կարգավորվում մեխանիկական ճոճանակավոր ժամացույցները։
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GAMIFIED QUIZ SECTION -->
+    <section id="quiz" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Բաժին 5 • Գիտելիքների ստուգում</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+          Հետաքրքիր խաղային թեստ
+        </h2>
+        <p class="text-slate-600 mt-2 max-w-3xl">
+          Պատասխանիր 6 հարցերի, հավաքիր միավորներ և ստուգիր, թե որքան լավ ես յուրացրել <span class="font-mono font-semibold">y = √(x - a) + k</span> ֆունկցիան։
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-8 space-y-6">
+        <!-- Top Quiz Metrics & Progress Bar -->
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 text-sm font-extrabold">
+                Միավորներ՝ <span id="quizScoreText" class="font-mono text-teal-700">0</span> / 60
+              </span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-extrabold">
+                Շարք՝ <span id="quizStreakText" class="font-mono text-amber-600">0</span> 🔥
+              </span>
+              <span id="quizStepText" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">
+                Հարց 1 / 6
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onclick="resetQuiz()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Սկսել նորից
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+            <div
+              id="quizProgressBar"
+              class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500"
+              style="width: 16.66%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Quiz Body -->
+        <div id="quizBody">
+          <!-- Rendered by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. FOOTER WITH SECOND CONVENIENT HOME BUTTON -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-teal-900/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left space-y-1.5">
+        <div class="font-extrabold text-white text-lg">
+          y = √x Ֆունկցիա • Նախագծային աշխատանք
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400">
+          «Քառակուսի արմատ ֆունկցիան և նրա գրաֆիկի տեղաշարժերը կոորդինատային առանցքներով»
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <span class="text-xs text-teal-300 bg-teal-500/10 border border-teal-500/25 px-3 py-1.5 rounded-xl">
+          Գլխավոր էջի հղումը շուտով կկցվի
+        </span>
+        <a
+          href="index.html"
+          id="footer-home-btn"
+          onclick="handleHomeClick(event)"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 active:scale-[0.99] text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition"
+        >
+          <span>🏠 Գլխավոր էջ</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Non-blocking Toast Message Box (replaces alert()) -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white border border-emerald-400/40 rounded-2xl px-4 py-3.5 shadow-2xl transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+      <p id="toastMessage" class="text-xs sm:text-sm leading-relaxed"></p>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. HOME BUTTON HANDLER (Easy-to-update URL constant)
+       ========================================================================= */
+    const HOME_PAGE_URL = '#'; // Replace '#' with your main page URL (e.g., 'index.html')
+
+    let toastTimer = null;
+    function showNotification(text) {
+      const box = document.getElementById('toastBox');
+      const msg = document.getElementById('toastMessage');
+      if (!box || !msg) return;
+
+      msg.textContent = text;
+      box.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+      box.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('translate-y-0', 'opacity-100');
+        box.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+      }, 3600);
+    }
+
+    function handleHomeClick(event) {
+      const targetHref = event.currentTarget.getAttribute('href');
+      const finalUrl = targetHref && targetHref !== '#' ? targetHref : HOME_PAGE_URL;
+
+      if (!finalUrl || finalUrl === '#') {
+        event.preventDefault();
+        showNotification('«Գլխավոր էջ» կոճակը պատրաստ է. երբ հղումը տրամադրեք, այն անմիջապես կբացի գլխավոր էջը։');
+      } else {
+        window.location.href = finalUrl;
+      }
+    }
+
+    /* =========================================================================
+       2. INTERACTIVE SQUARE ROOT GRAPHER (HTML5 CANVAS)
+       ========================================================================= */
+    const sqrtState = {
+      a: 0,
+      k: 0,
+      label: 'Ռեժիմ՝ Բազային y = √x',
+      minX: -8,
+      maxX: 12,
+      minY: -7,
+      maxY: 8,
+    };
+
+    function cleanNum(n) {
+      const rounded = Math.abs(n) < 1e-9 ? 0 : Math.round(n * 100) / 100;
+      return String(rounded);
+    }
+
+    function buildSqrtFormula(a, k) {
+      const absA = cleanNum(Math.abs(a));
+      let radPart = '√x';
+      if (a > 0) {
+        radPart = `√(x - ${absA})`;
+      } else if (a < 0) {
+        radPart = `√(x + ${absA})`;
+      }
+
+      const absK = cleanNum(Math.abs(k));
+      let shiftPart = '';
+      if (k > 0) {
+        shiftPart = ` + ${absK}`;
+      } else if (k < 0) {
+        shiftPart = ` - ${absK}`;
+      }
+
+      return `y = ${radPart}${shiftPart}`;
+    }
+
+    function updateSqrtUI() {
+      const { a, k, label } = sqrtState;
+      const sliderA = document.getElementById('paramASlider');
+      const sliderK = document.getElementById('paramKSlider');
+      const valA = document.getElementById('paramAValue');
+      const valK = document.getElementById('paramKValue');
+      const descA = document.getElementById('paramADesc');
+      const descK = document.getElementById('paramKDesc');
+      const formulaEl = document.getElementById('liveFormulaDisplay');
+      const startPtEl = document.getElementById('liveStartPoint');
+      const domainEl = document.getElementById('liveDomainDisplay');
+      const rangeEl = document.getElementById('liveRangeDisplay');
+      const badgeEl = document.getElementById('graphStatusBadge');
+
+      if (sliderA) sliderA.value = String(a);
+      if (sliderK) sliderK.value = String(k);
+      if (valA) valA.textContent = a > 0 ? `+${cleanNum(a)}` : cleanNum(a);
+      if (valK) valK.textContent = k > 0 ? `+${cleanNum(k)}` : cleanNum(k);
+
+      if (descA) {
+        if (a > 0) {
+          descA.textContent = `Տեղաշարժ ${cleanNum(a)} միավոր դեպի ԱՋ (սկզբնակետի աբսցիսը՝ x = ${cleanNum(a)})։`;
+        } else if (a < 0) {
+          descA.textContent = `Տեղաշարժ ${cleanNum(Math.abs(a))} միավոր դեպի ՁԱԽ (սկզբնակետի աբսցիսը՝ x = ${cleanNum(a)})։`;
+        } else {
+          descA.textContent = 'Հորիզոնական տեղաշարժ չկա (a = 0)։';
+        }
+      }
+
+      if (descK) {
+        if (k > 0) {
+          descK.textContent = `Տեղաշարժ ${cleanNum(k)} միավոր դեպի ՎԵՐ (սկզբնակետի օրդինատը՝ y = ${cleanNum(k)})։`;
+        } else if (k < 0) {
+          descK.textContent = `Տեղաշարժ ${cleanNum(Math.abs(k))} միավոր դեպի ՎԱՐ (սկզբնակետի օրդինատը՝ y = ${cleanNum(k)})։`;
+        } else {
+          descK.textContent = 'Ուղղահայաց տեղաշարժ չկա (k = 0)։';
+        }
+      }
+
+      if (formulaEl) formulaEl.textContent = buildSqrtFormula(a, k);
+      if (startPtEl) startPtEl.textContent = `(${cleanNum(a)}; ${cleanNum(k)})`;
+      if (domainEl) domainEl.textContent = `[${cleanNum(a)}; +∞)`;
+      if (rangeEl) rangeEl.textContent = `[${cleanNum(k)}; +∞)`;
+      if (badgeEl) badgeEl.textContent = label;
+
+      renderSqrtCanvas();
+    }
+
+    function setGraphParams(newA, newK, customLabel) {
+      sqrtState.a = newA;
+      sqrtState.k = newK;
+      sqrtState.label = customLabel || `Պարամետրեր՝ a = ${cleanNum(newA)}, k = ${cleanNum(newK)}`;
+      updateSqrtUI();
+
+      const section = document.getElementById('interactive');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderSqrtCanvas() {
+      const canvas = document.getElementById('sqrtCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const wrapper = canvas.parentElement;
+      const width = wrapper ? wrapper.clientWidth : 600;
+      const height = wrapper ? wrapper.clientHeight : 420;
+      const dpr = window.devicePixelRatio || 1;
+
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      const { a, k, minX, maxX, minY, maxY } = sqrtState;
+      const toPx = (x) => ((x - minX) / (maxX - minX)) * width;
+      const toPy = (y) => height - ((y - minY) / (maxY - minY)) * height;
+
+      // Background
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, width, height);
+
+      // 1. Grid lines (1 unit step)
+      for (let x = Math.ceil(minX); x <= Math.floor(maxX); x++) {
+        ctx.strokeStyle = x === 0 ? '#1e293b' : '#f1f5f9';
+        ctx.lineWidth = x === 0 ? 1.8 : 1;
+        const px = Math.round(toPx(x)) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(px, 0);
+        ctx.lineTo(px, height);
+        ctx.stroke();
+      }
+
+      for (let y = Math.ceil(minY); y <= Math.floor(maxY); y++) {
+        ctx.strokeStyle = y === 0 ? '#1e293b' : '#f1f5f9';
+        ctx.lineWidth = y === 0 ? 1.8 : 1;
+        const py = Math.round(toPy(y)) + 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, py);
+        ctx.lineTo(width, py);
+        ctx.stroke();
+      }
+
+      // 2. Numbered Axes
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 11px "Inter", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+
+      const yZeroPx = toPy(0);
+      const xZeroPx = toPx(0);
+      const xLabelsY = Math.min(Math.max(yZeroPx + 5, 4), height - 16);
+
+      for (let x = Math.ceil(minX); x <= Math.floor(maxX); x += 2) {
+        if (x === 0) continue;
+        ctx.fillText(String(x), toPx(x), xLabelsY);
+      }
+
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      const yLabelsX = Math.min(Math.max(xZeroPx - 6, 22), width - 6);
+
+      for (let y = Math.ceil(minY); y <= Math.floor(maxY); y += 2) {
+        if (y === 0) continue;
+        ctx.fillText(String(y), yLabelsX, toPy(y));
+      }
+
+      // Origin '0' and Axis letters 'x', 'y'
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12px "Inter", sans-serif';
+      ctx.fillText('0', xZeroPx - 6, yZeroPx + 10);
+      ctx.fillText('x', width - 10, yZeroPx - 12);
+      ctx.fillText('y', xZeroPx + 14, 12);
+
+      // 3. Dashed Reference Curve: Basic y = √x (for x >= 0)
+      ctx.save();
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      const baseSteps = 260;
+      for (let i = 0; i <= baseSteps; i++) {
+        const x = (i / baseSteps) * maxX;
+        const y = Math.sqrt(x);
+        const px = toPx(x);
+        const py = toPy(y);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. Auxiliary dashed guide lines to vertex (a, k) when shifted
+      if (a !== 0 || k !== 0) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.4;
+        const vx = toPx(a);
+        const vy = toPy(k);
+
+        ctx.beginPath();
+        ctx.moveTo(vx, yZeroPx);
+        ctx.lineTo(vx, vy);
+        ctx.lineTo(xZeroPx, vy);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Shifted Curve: y = √(x - a) + k (for x >= a)
+      if (maxX >= a) {
+        ctx.save();
+        ctx.strokeStyle = '#0d9488';
+        ctx.lineWidth = 3.4;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+
+        const curveSteps = 320;
+        const span = maxX - a;
+        for (let i = 0; i <= curveSteps; i++) {
+          // Use quadratic spacing near x = a so vertical tangent at vertex looks super smooth
+          const t = i / curveSteps;
+          const x = a + span * (t * t);
+          const y = Math.sqrt(Math.max(0, x - a)) + k;
+          const px = toPx(x);
+          const py = toPy(y);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 6. Highlighted Reference Integer Steps along the shifted curve: (a+1, k+1), (a+4, k+2), (a+9, k+3)
+      [1, 4, 9].forEach((dx) => {
+        const rx = a + dx;
+        const ry = k + Math.sqrt(dx);
+        if (rx >= minX && rx <= maxX && ry >= minY && ry <= maxY) {
+          ctx.fillStyle = '#0f766e';
+          ctx.beginPath();
+          ctx.arc(toPx(rx), toPy(ry), 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // 7. Highlighted Starting Vertex Point (a; k)
+      const vx = toPx(a);
+      const vy = toPy(k);
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(vx, vy, 6.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Label for vertex (a; k)
+      const coordLabel = `(${cleanNum(a)}; ${cleanNum(k)})`;
+      ctx.font = 'bold 12px "Inter", sans-serif';
+      const labelWidth = ctx.measureText(coordLabel).width;
+      const boxX = Math.min(Math.max(vx - labelWidth / 2, 6), width - labelWidth - 14);
+      const boxY = vy + 12 > height - 22 ? vy - 26 : vy + 10;
+
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(boxX - 5, boxY - 2, labelWidth + 10, 19, 6);
+      } else {
+        ctx.rect(boxX - 5, boxY - 2, labelWidth + 10, 19);
+      }
+      ctx.fill();
+
+      ctx.fillStyle = '#fde68a';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      ctx.fillText(coordLabel, boxX, boxY + 1);
+
+      ctx.restore();
+    }
+
+    function initSqrtGraph() {
+      const sliderA = document.getElementById('paramASlider');
+      const sliderK = document.getElementById('paramKSlider');
+
+      if (sliderA) {
+        sliderA.addEventListener('input', (e) => {
+          sqrtState.a = parseFloat(e.target.value);
+          sqrtState.label = `Ձեռքով կարգավորված՝ a = ${cleanNum(sqrtState.a)}, k = ${cleanNum(sqrtState.k)}`;
+          updateSqrtUI();
+        });
+      }
+
+      if (sliderK) {
+        sliderK.addEventListener('input', (e) => {
+          sqrtState.k = parseFloat(e.target.value);
+          sqrtState.label = `Ձեռքով կարգավորված՝ a = ${cleanNum(sqrtState.a)}, k = ${cleanNum(sqrtState.k)}`;
+          updateSqrtUI();
+        });
+      }
+
+      window.addEventListener('resize', renderSqrtCanvas);
+      updateSqrtUI();
+    }
+
+    /* =========================================================================
+       3. GAMIFIED ARMENIAN QUIZ ENGINE (6 Questions)
+       ========================================================================= */
+    const sqrtQuizData = [
+      {
+        question: 'Ո՞րն է y = √(x - 4) + 1 ֆունկցիայի որոշման տիրույթը D(y)։',
+        options: [
+          '[1; +∞)',
+          '[4; +∞)',
+          '[-4; +∞)',
+          '(-∞; 4]',
+        ],
+        correct: 1,
+        explanation: 'Արմատատակ արտահայտությունը պետք է լինի ոչ բացասական՝ x - 4 ≥ 0, որտեղից x ≥ 4, այսինքն՝ D(y) = [4; +∞)։',
+      },
+      {
+        question: 'Ո՞ր կետն է y = √(x + 3) - 5 ֆունկցիայի գրաֆիկի սկզբնակետը (գագաթը)։',
+        options: [
+          '(3; -5)',
+          '(-3; 5)',
+          '(-3; -5)',
+          '(5; -3)',
+        ],
+        correct: 2,
+        explanation: 'Քանի որ x + 3 = x - (-3), ապա a = -3 և k = -5։ Հետևաբար սկզբնակետը (-3; -5) կետն է։',
+      },
+      {
+        question: 'Ինչպե՞ս է տեղաշարժվում y = √x գրաֆիկը՝ y = √(x - 2) + 4 ստանալու համար։',
+        options: [
+          '2 միավոր ձախ և 4 միավոր վեր',
+          '2 միավոր աջ և 4 միավոր վար',
+          '4 միավոր աջ և 2 միավոր վեր',
+          '2 միավոր աջ և 4 միավոր վեր',
+        ],
+        correct: 3,
+        explanation: 'a = 2 > 0 նշանակում է տեղաշարժ 2 միավոր դեպի աջ, իսկ k = 4 > 0՝ տեղաշարժ 4 միավոր դեպի վեր։',
+      },
+      {
+        question: 'Ո՞րն է y = √(x + 2) + 6 ֆունկցիայի արժեքների բազմությունը E(y)։',
+        options: [
+          '[6; +∞)',
+          '[-2; +∞)',
+          '[0; +∞)',
+          '[2; +∞)',
+        ],
+        correct: 0,
+        explanation: 'Քանի որ √(x + 2) ≥ 0, գումարելով 6՝ ստանում ենք y ≥ 6, ուստի E(y) = [6; +∞)։',
+      },
+      {
+        question: 'Առօրյա օրինակում՝ քառակուսի հողամասի մակերեսը 81 մ² է, և կողմին ավելացվում է 2 մ արահետ (L = √S + 2)։ Որքա՞ն կլինի L-ը։',
+        options: [
+          '9 մ',
+          '11 մ',
+          '83 մ',
+          '7 մ',
+        ],
+        correct: 1,
+        explanation: '√81 = 9 մետր, իսկ 2 մետր ուղղահայաց տեղաշարժով (+ 2) ստանում ենք L = 9 + 2 = 11 մետր։',
+      },
+      {
+        question: 'Հետևյալ կետերից ո՞րն է պատկանում y = √(x - 1) - 2 ֆունկցիայի գրաֆիկին։',
+        options: [
+          '(1; 0)',
+          '(5; 0)',
+          '(2; 1)',
+          '(0; -2)',
+        ],
+        correct: 1,
+        explanation: 'Տեղադրելով x = 5՝ ստանում ենք y = √(5 - 1) - 2 = √4 - 2 = 2 - 2 = 0, ուստի (5; 0) կետը պատկանում է գրաֆիկին։',
+      },
+    ];
+
+    const quizState = {
+      index: 0,
+      score: 0,
+      streak: 0,
+      answered: false,
+      chosen: null,
+      done: false,
+    };
+
+    function updateQuizMetrics() {
+      const scoreEl = document.getElementById('quizScoreText');
+      const streakEl = document.getElementById('quizStreakText');
+      const stepEl = document.getElementById('quizStepText');
+      const barEl = document.getElementById('quizProgressBar');
+
+      if (scoreEl) scoreEl.textContent = String(quizState.score);
+      if (streakEl) streakEl.textContent = String(quizState.streak);
+
+      const total = sqrtQuizData.length;
+      if (stepEl) {
+        stepEl.textContent = quizState.done ? 'Ավարտված է' : `Հարց ${quizState.index + 1} / ${total}`;
+      }
+      if (barEl) {
+        const pct = quizState.done
+          ? 100
+          : ((quizState.index + (quizState.answered ? 1 : 0)) / total) * 100;
+        barEl.style.width = `${Math.max(10, pct)}%`;
+      }
+    }
+
+    function renderSqrtQuiz() {
+      updateQuizMetrics();
+      const body = document.getElementById('quizBody');
+      if (!body) return;
+
+      if (quizState.done) {
+        const maxScore = sqrtQuizData.length * 10;
+        let badge = 'Լավ փորձ էր 🌱';
+        let praise = 'Կարող ես վերանայել օրինակները և փորձել ևս մեկ անգամ՝ առավելագույն միավոր հավաքելու համար։';
+
+        if (quizState.score === maxScore) {
+          badge = 'Գերազանց արդյունք 🏆';
+          praise = 'Դու անթերի տիրապետում ես y = √x ֆունկցիային և նրա կոորդինատային տեղաշարժերին։';
+        } else if (quizState.score >= 40) {
+          badge = 'Հիանալի գիտելիքներ 🌟';
+          praise = 'Շատ լավ արդյունք է. դու վստահ կողմնորոշվում ես սկզբնակետի և տիրույթների հարցերում։';
+        }
+
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4 max-w-xl mx-auto">
+            <div class="text-5xl">🎉</div>
+            <h3 class="text-2xl font-extrabold text-slate-900">${badge}</h3>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">${praise}</p>
+            <div class="inline-block px-7 py-4 rounded-2xl bg-teal-50 border border-teal-200">
+              <div class="text-xs font-bold uppercase text-teal-700">Քո հավաքած միավորները</div>
+              <div class="text-3xl font-extrabold font-mono text-teal-950 mt-1">${quizState.score} / ${maxScore}</div>
+            </div>
+            <div class="pt-2">
+              <button
+                type="button"
+                onclick="resetQuiz()"
+                class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm shadow-md transition cursor-pointer"
+              >
+                Կրկին խաղալ
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = sqrtQuizData[quizState.index];
+      const letters = ['Ա', 'Բ', 'Գ', 'Դ'];
+
+      const buttonsHtml = item.options
+        .map((opt, idx) => {
+          let cls =
+            'w-full text-left p-4 rounded-2xl border text-sm sm:text-base font-semibold transition flex items-center gap-3.5 cursor-pointer ';
+
+          if (!quizState.answered) {
+            cls += 'bg-slate-50 hover:bg-teal-50 border-slate-200 hover:border-teal-300 text-slate-800';
+          } else if (idx === item.correct) {
+            cls += 'bg-emerald-50 border-emerald-500 text-emerald-950';
+          } else if (idx === quizState.chosen && idx !== item.correct) {
+            cls += 'bg-rose-50 border-rose-400 text-rose-950';
+          } else {
+            cls += 'bg-slate-50/60 border-slate-200 text-slate-400 cursor-default';
+          }
+
+          return `
+            <button
+              type="button"
+              ${quizState.answered ? 'disabled' : ''}
+              onclick="chooseQuizAnswer(${idx})"
+              class="${cls}"
+            >
+              <span class="w-8 h-8 rounded-xl bg-white border border-slate-300 flex items-center justify-center text-xs font-extrabold text-slate-700 shrink-0">
+                ${letters[idx]}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      let explanationBox = '';
+      if (quizState.answered) {
+        const ok = quizState.chosen === item.correct;
+        const btnText =
+          quizState.index === sqrtQuizData.length - 1 ? 'Ամփոփել արդյունքները' : 'Հաջորդ հարցը →';
+
+        explanationBox = `
+          <div class="mt-5 p-4 sm:p-5 rounded-2xl border ${
+            ok
+              ? 'bg-emerald-50/90 border-emerald-200 text-emerald-950'
+              : 'bg-rose-50/90 border-rose-200 text-rose-950'
+          } space-y-3">
+            <div class="font-extrabold text-sm sm:text-base">
+              ${ok ? '✅ Ապրես, ճիշտ պատասխան է (+10 միավոր)' : '❌ Ոչ ճիշտ պատասխան'}
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">${item.explanation}</p>
+            <div>
+              <button
+                type="button"
+                onclick="nextQuizStep()"
+                class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer"
+              >
+                ${btnText}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+            ${item.question}
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            ${buttonsHtml}
+          </div>
+          ${explanationBox}
+        </div>
+      `;
+    }
+
+    function chooseQuizAnswer(idx) {
+      if (quizState.answered || quizState.done) return;
+      const item = sqrtQuizData[quizState.index];
+      quizState.answered = true;
+      quizState.chosen = idx;
+
+      if (idx === item.correct) {
+        quizState.score += 10;
+        quizState.streak += 1;
+      } else {
+        quizState.streak = 0;
+      }
+
+      renderSqrtQuiz();
+    }
+
+    function nextQuizStep() {
+      if (quizState.index < sqrtQuizData.length - 1) {
+        quizState.index += 1;
+        quizState.answered = false;
+        quizState.chosen = null;
+      } else {
+        quizState.done = true;
+      }
+      renderSqrtQuiz();
+    }
+
+    function resetQuiz() {
+      quizState.index = 0;
+      quizState.score = 0;
+      quizState.streak = 0;
+      quizState.answered = false;
+      quizState.chosen = null;
+      quizState.done = false;
+      renderSqrtQuiz();
+    }
+
+    /* =========================================================================
+       4. PAGE BOOTSTRAP
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        initSqrtGraph();
+        renderSqrtQuiz();
+      } catch (err) {
+        showNotification('Ինտերակտիվ բաղադրիչների բեռնման սխալ։');
+      }
+    });
+  </script>
+</body>
+</html>
