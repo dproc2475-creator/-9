@@ -3,36 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ֆունկցիաների գրաֆիկներ և կոորդինատային առանցքների տեղաշարժեր</title>
-  <!-- Load Tailwind CSS for responsive utility-first styling -->
+  <title>Գծային ֆունկցիա և կոորդինատային առանցքների տեղաշարժեր</title>
+  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans Armenian & Inter for crisp Armenian and mathematical typography -->
+  <!-- Google Fonts: Noto Sans Armenian & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
-    // Configure Tailwind theme tokens for Armenian typography and vibrant educational palette
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
             sans: ['"Noto Sans Armenian"', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81'
-            },
-            accent: {
-              500: '#0ea5e9',
-              600: '#0284c7'
-            }
           }
         }
       }
@@ -40,7 +25,6 @@
   </script>
 
   <style>
-    /* Subtle custom styling for smooth math pills, range sliders, and canvas container */
     body {
       font-family: "Noto Sans Armenian", "Inter", system-ui, sans-serif;
       background-color: #f8fafc;
@@ -60,7 +44,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 10;
-      min-height: 310px;
+      min-height: 320px;
       max-height: 540px;
     }
 
@@ -74,19 +58,19 @@
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- Top Navigation Bar with Main Page Return Box & Section Jump Links -->
+  <!-- Top Navigation Bar with Main Page Placeholder Button -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <!-- Brand / Project Title + Main Page Return Box -->
         <div class="flex flex-wrap items-center justify-between gap-3">
           <a href="#top" class="flex items-center gap-2.5 group">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:scale-105 transition">
-              f(x)
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-sky-500 flex items-center justify-center text-white font-bold text-base shadow-sm group-hover:scale-105 transition math-badge">
+              kx+b
             </div>
             <div>
               <span class="block text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                Ֆունկցիաներ և տեղաշարժեր
+                Գծային ֆունկցիա և տեղաշարժեր
               </span>
               <span class="block text-xs text-slate-500">
                 Նախագծային ինտերակտիվ ուղեցույց
@@ -94,19 +78,19 @@
             </div>
           </a>
 
-          <!-- Prominent "Գլխավոր էջ" Box with placeholder link & upcoming link note -->
-          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 bg-amber-50 border border-amber-300/90 rounded-xl px-3 py-1.5 shadow-xs">
+          <!-- Prominent "Գլխավոր էջ" Button/Box -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2.5 bg-amber-50 border border-amber-300/90 rounded-xl px-3 py-1.5 shadow-2xs">
             <a
-              id="main-page-link"
-              href="#main-page-placeholder"
+              id="main-page-placeholder"
+              href="#"
               onclick="handleMainPageClick(event)"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition shadow-xs"
+              class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition shadow-2xs"
             >
               <span>Գլխավոր էջ</span>
               <span aria-hidden="true">↗</span>
             </a>
             <span class="text-[11px] sm:text-xs font-medium text-amber-900">
-              Հղումը կավելացվի շուտով
+              Գլխավոր էջի հղումը կավելացվի շուտով
             </span>
           </div>
         </div>
@@ -115,6 +99,9 @@
         <nav aria-label="Բաժինների նավիգացիա" class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 lg:pb-0 text-xs sm:text-sm">
           <a href="#theory" class="whitespace-nowrap px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 transition">
             Տեսություն
+          </a>
+          <a href="#shifts" class="whitespace-nowrap px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 transition">
+            Տեղաշարժեր
           </a>
           <a href="#examples" class="whitespace-nowrap px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 transition">
             Օրինակներ
@@ -125,16 +112,16 @@
           <a href="#real-life" class="whitespace-nowrap px-3 py-1.5 rounded-lg font-medium text-slate-700 hover:text-indigo-700 hover:bg-indigo-50 transition">
             Առօրյա կյանքում
           </a>
-          <a href="#game-quiz" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-xs">
+          <a href="#game-quiz" class="whitespace-nowrap px-3.5 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition shadow-2xs">
             Խաղային թեստ
           </a>
         </nav>
       </div>
 
-      <!-- Non-intrusive status banner when user clicks the placeholder "Գլխավոր էջ" link -->
+      <!-- Inline Message Box when Main Page placeholder is clicked -->
       <div id="main-page-notice" class="hidden mt-2.5 rounded-xl bg-amber-100 border border-amber-300 px-4 py-2.5 text-xs sm:text-sm text-amber-950 flex items-center justify-between gap-3">
         <div>
-          <strong>Գլխավոր էջի հղումը դեռ տեղադրված չէ։</strong> Հղումը կավելացվի շուտով նախագծային կայքի գլխավոր էջի պատրաստ լինելուն պես։
+          <strong>Գլխավոր էջի հղումը դեռ տեղադրված չէ։</strong> Հղումը կավելացվի շուտով՝ նախագծային կայքի գլխավոր էջը պատրաստ լինելուն պես։
         </div>
         <button
           type="button"
@@ -155,13 +142,13 @@
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs sm:text-sm font-medium">
             <span>Մաթեմատիկական նախագիծ</span>
             <span>•</span>
-            <span>Ֆունկցիաներ և կոորդինատային հարթություն</span>
+            <span>Գծային ֆունկցիա՝ y = kx + b</span>
           </div>
           <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Ֆունկցիաների գրաֆիկներ և կոորդինատային առանցքների տեղաշարժեր
+            Գծային ֆունկցիան, նրա գրաֆիկը և տեղաշարժերը կոորդինատային առանցքներով
           </h1>
           <p class="text-slate-200 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
-            Ինչպե՞ս է փոխվում գրաֆիկի դիրքը հարթության վրա, երբ բանաձևում ավելանում են <span class="math-badge font-semibold text-sky-300">h</span> և <span class="math-badge font-semibold text-amber-300">k</span> թվերը։ Այս ինտերակտիվ էջում կգտնես պարզ բացատրություններ, լուծված օրինակներ, կենդանի գրաֆիկ, կիրառություններ առօրյայում և խաղային թեստ։
+            Ուսումնասիրիր <span class="math-badge font-bold text-indigo-300">y = kx + b</span> ուղիղ գծի հատկությունները՝ ինչպես են <span class="math-badge font-bold text-emerald-300">k</span> անկյունային գործակիցը, <span class="math-badge font-bold text-sky-300">h</span> հորիզոնական տեղաշարժը և <span class="math-badge font-bold text-amber-300">b</span> ուղղահայաց տեղաշարժը փոխում ուղղի դիրքը կոորդինատային հարթության վրա։
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
             <a href="#interactive-graph" class="px-5 py-3 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm sm:text-base transition shadow-md">
@@ -173,25 +160,32 @@
           </div>
         </div>
 
-        <!-- Quick Formula Summary Card -->
+        <!-- Quick Linear Formula Summary Card -->
         <div class="lg:col-span-5">
           <div class="rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5 sm:p-6 space-y-4 shadow-xl">
             <div class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">
-              Ընդհանուր տեղաշարժված բանաձև
+              Գծային ֆունկցիայի հիմնական և տեղաշարժված տեսքերը
             </div>
-            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-4 text-center">
+            <div class="rounded-xl bg-slate-950/70 border border-white/10 p-4 text-center space-y-1.5">
               <div class="math-badge text-2xl sm:text-3xl font-bold text-white">
-                y = f(x − <span class="text-sky-400">h</span>) + <span class="text-amber-400">k</span>
+                y = <span class="text-emerald-400">k</span>x + <span class="text-amber-400">b</span>
+              </div>
+              <div class="math-badge text-sm sm:text-base font-semibold text-slate-300">
+                Տեղաշարժված՝ y = <span class="text-emerald-400">k</span>(x − <span class="text-sky-400">h</span>) + <span class="text-amber-400">b</span>
               </div>
             </div>
             <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
               <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold shrink-0">h</span>
-                <span><strong>Հորիզոնական տեղաշարժ (Ox-ի երկայնքով):</strong> եթե <span class="math-badge">h &gt; 0</span>՝ շարժվում է <strong>աջ</strong>, եթե <span class="math-badge">h &lt; 0</span>՝ <strong>ձախ</strong>։</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold shrink-0 math-badge">k</span>
+                <span><strong>Անկյունային գործակից (թեքություն):</strong> <span class="math-badge">k &gt; 0</span>՝ աճող, <span class="math-badge">k &lt; 0</span>՝ նվազող, <span class="math-badge">k = 0</span>՝ հաստատուն։</span>
               </li>
               <li class="flex items-start gap-2.5">
-                <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold shrink-0">k</span>
-                <span><strong>Ուղղահայաց տեղաշարժ (Oy-ի երկայնքով):</strong> եթե <span class="math-badge">k &gt; 0</span>՝ շարժվում է <strong>վեր</strong>, եթե <span class="math-badge">k &lt; 0</span>՝ <strong>վար</strong>։</span>
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold shrink-0 math-badge">h</span>
+                <span><strong>Ox առանցքով տեղաշարժ.</strong> <span class="math-badge">h &gt; 0</span>՝ աջ, <span class="math-badge">h &lt; 0</span>՝ ձախ։</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold shrink-0 math-badge">b</span>
+                <span><strong>Oy առանցքով տեղաշարժ.</strong> <span class="math-badge">b &gt; 0</span>՝ վեր, <span class="math-badge">b &lt; 0</span>՝ վար։</span>
               </li>
             </ul>
           </div>
@@ -203,279 +197,317 @@
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
 
-    <!-- Section 1: Detailed Theory -->
+    <!-- Section 1: Detailed Theory of Linear Function -->
     <section id="theory" class="scroll-mt-24 space-y-8">
       <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 1 • Տեսական հիմունքներ</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 1 • Տեսական բացատրություն</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Ի՞նչ է ֆունկցիան և ինչպե՞ս են տեղաշարժվում գրաֆիկները
+          Ի՞նչ է գծային ֆունկցիան (y = kx + b)
         </h2>
-        <p class="text-slate-600 max-w-3xl text-sm sm:text-base leading-relaxed">
-          Ֆունկցիան կանոն է, որը <span class="math-badge font-semibold text-slate-800">x</span> անկախ փոփոխականի (մուտքի) յուրաքանչյուր թույլատրելի արժեքին համապատասխանեցնում է <span class="math-badge font-semibold text-slate-800">y = f(x)</span> կախյալ փոփոխականի (ելքի) <strong>միայն մեկ</strong> արժեք։
+        <p class="text-slate-600 max-w-4xl text-sm sm:text-base leading-relaxed">
+          <strong>Գծային ֆունկցիա</strong> է կոչվում <span class="math-badge font-bold text-slate-900">y = kx + b</span> բանաձևով տրվող ֆունկցիան, որտեղ <span class="math-badge font-semibold text-slate-800">x</span>-ը անկախ փոփոխականն է, իսկ <span class="math-badge font-semibold text-slate-800">k</span>-ն և <span class="math-badge font-semibold text-slate-800">b</span>-ն տրված իրական թվեր են։
         </p>
       </div>
 
-      <!-- Domain, Range, and Function Concept Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
-          <div class="text-sm font-bold text-indigo-700">Ֆունկցիայի գաղափարը՝ f(x)</div>
+      <!-- Why is it a straight line? + Domain & Range -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-2.5">
+          <div class="text-sm font-bold text-indigo-700">Ինչո՞ւ է գրաֆիկը ուղիղ գիծ</div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Պատկերացրու «մաթեմատիկական մեքենա». ներս ես գցում <span class="math-badge font-semibold">x</span> թիվը, և մեքենան հաշվում է <span class="math-badge font-semibold">f(x)</span> արժեքը։ Կոորդինատային հարթության վրա բոլոր <span class="math-badge font-semibold">(x, f(x))</span> կետերի բազմությունը կազմում է ֆունկցիայի <strong>գրաֆիկը</strong>։
+            Գծային ֆունկցիայում փոփոխության արագությունը հաստատուն է. ամեն անգամ, երբ <span class="math-badge font-semibold">x</span>-ը մեծանում է <span class="math-badge font-semibold">1</span> միավորով, <span class="math-badge font-semibold">y</span>-ը փոխվում է ճիշտ նույն <span class="math-badge font-semibold">k</span> թվով։ Այդ հավասարաչափ աճի կամ նվազման շնորհիվ բոլոր կետերը դասավորվում են մեկ <strong>ուղիղ գծի</strong> վրա, և գրաֆիկը կառուցելու համար բավական է գտնել ընդամենը <strong>երկու կետ</strong>։
           </p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
-          <div class="text-sm font-bold text-sky-700">Որոշման տիրույթ — D(f)</div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-2.5">
+          <div class="text-sm font-bold text-sky-700">Որոշման տիրույթը և արժեքների բազմությունը</div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Այն բոլոր <span class="math-badge font-semibold">x</span> թվերի բազմությունն է, որոնց դեպքում <span class="math-badge font-semibold">f(x)</span> արտահայտությունն իմաստ ունի (օրինակ՝ հայտարարը զրո չէ, քառակուսի արմատի տակ բացասական թիվ չկա)։
+            <span class="math-badge font-semibold">kx + b</span> արտահայտությունը իմաստ ունի ցանկացած իրական <span class="math-badge font-semibold">x</span> թվի համար։
           </p>
+          <div class="rounded-xl bg-slate-50 border border-slate-100 p-3 text-xs text-slate-700 space-y-1 math-badge">
+            <div>• <strong>Որոշման տիրույթ՝</strong> D(f) = (−∞, +∞)</div>
+            <div>• <strong>Արժեքների բազմություն (k ≠ 0)՝</strong> E(f) = (−∞, +∞)</div>
+            <div>• <strong>Եթե k = 0՝</strong> y = b, ուստի E(f) = {b}</div>
+          </div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-2">
-          <div class="text-sm font-bold text-amber-700">Արժեքների բազմություն — E(f)</div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs space-y-2.5">
+          <div class="text-sm font-bold text-amber-700">Ազատ անդամը (b) և Oy առանցքը</div>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Այն բոլոր <span class="math-badge font-semibold">y</span> արժեքների բազմությունն է, որոնք կարող է ընդունել ֆունկցիան իր որոշման տիրույթում։ Տեղաշարժելիս փոխվում են նաև բնութագրական կետերն ու հաճախ՝ <span class="math-badge font-semibold">E(f)</span>-ն։
+            Եթե տեղադրենք <span class="math-badge font-semibold">x = 0</span>, կստանանք <span class="math-badge font-semibold">y = k · 0 + b = b</span>։ Հետևաբար <span class="math-badge font-semibold">b</span> թիվը ցույց է տալիս, թե որ կետում է ուղիղը հատում օրդինատների (<span class="math-badge">Oy</span>) առանցքը։
           </p>
-        </div>
-      </div>
-
-      <!-- Parent Functions Grid -->
-      <div class="space-y-4">
-        <h3 class="text-xl font-bold text-slate-900">Հիմնական (ելակետային) ֆունկցիաները և նրանց գրաֆիկները</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- Linear -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-slate-400">Գծային</span>
-                <span class="math-badge px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm">y = x</span>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Գրաֆիկը ուղիղ գիծ է, որն անցնում է կոորդինատների սկզբնակետով՝ <span class="math-badge font-semibold">(0, 0)</span>, և կիսում է I և III քառորդները։
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 math-badge">
-              D(f): (−∞, +∞) • E(f): (−∞, +∞)
-            </div>
-          </div>
-
-          <!-- Quadratic -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-slate-400">Քառակուսային</span>
-                <span class="math-badge px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm">y = x²</span>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Գրաֆիկը <strong>պարաբոլ</strong> է՝ դեպի վեր ուղղված ճյուղերով և <span class="math-badge font-semibold">(0, 0)</span> գագաթով։ Սիմետրիկ է <span class="math-badge">Oy</span> առանցքի նկատմամբ։
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 math-badge">
-              D(f): (−∞, +∞) • E(f): [0, +∞)
-            </div>
-          </div>
-
-          <!-- Inverse Proportional -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-slate-400">Հակադարձ համեմատ.</span>
-                <span class="math-badge px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm">y = 1/x</span>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Գրաֆիկը <strong>հիպերբոլ</strong> է՝ կազմված I և III քառորդների երկու ճյուղերից։ Կոորդինատային առանցքները նրա ասիմպտոտներն են (<span class="math-badge">x ≠ 0</span>)։
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 math-badge">
-              D(f): x ≠ 0 • E(f): y ≠ 0
-            </div>
-          </div>
-
-          <!-- Absolute Value -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between">
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold uppercase text-slate-400">Մոդուլային</span>
-                <span class="math-badge px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-sm">y = |x|</span>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                V-աձև բեկյալ գիծ է՝ <span class="math-badge font-semibold">(0, 0)</span> գագաթով։ Բոլոր արժեքները ոչ բացասական են, քանի որ մոդուլը չի կարող լինել բացասական։
-              </p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 math-badge">
-              D(f): (−∞, +∞) • E(f): [0, +∞)
-            </div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-xs font-bold text-amber-950 math-badge">
+            Oy առանցքի հետ հատման կետը՝ (0, b)
           </div>
         </div>
       </div>
 
-      <!-- Axis Shift Rules Deep Dive -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-100 pb-4">
-          <div>
-            <h3 class="text-xl font-bold text-slate-900">
-              Տեղաշարժեր Ox և Oy առանցքների երկայնքով՝ y = f(x − h) + k
-            </h3>
-            <p class="text-sm text-slate-600 mt-1">
-              Զուգահեռ տեղափոխման ժամանակ գրաֆիկի ձևն ու չափսերը չեն փոխվում. փոխվում է միայն նրա տեղը հարթության մեջ։
-            </p>
-          </div>
-          <span class="math-badge self-start sm:self-center px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
-            Զուգահեռ տեղափոխություն
-          </span>
+      <!-- Angular Coefficient (k) Analysis -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-6">
+        <div class="space-y-1.5 border-b border-slate-100 pb-4">
+          <h3 class="text-xl font-bold text-slate-900">
+            Անկյունային գործակիցը (k)՝ ուղղի թեքությունը և վարքը
+          </h3>
+          <p class="text-sm text-slate-600">
+            <span class="math-badge font-bold text-slate-800">k</span> թիվը կոչվում է ուղղի անկյունային գործակից։ Նրա նշանը որոշում է ուղղի ուղղությունը, իսկ բացարձակ արժեքը (<span class="math-badge font-semibold">|k|</span>)՝ թեքության կտրուկությունը (որքան մեծ է <span class="math-badge">|k|</span>-ն, այնքան ավելի «զառիթափ» է ուղիղը)։
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Horizontal Shift Rule -->
-          <div class="rounded-xl bg-sky-50/70 border border-sky-200 p-5 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- k > 0 -->
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h4 class="font-bold text-sky-950 text-base">1. Տեղաշարժ Ox առանցքի երկայնքով (h)</h4>
-              <span class="math-badge text-xs font-bold px-2.5 py-1 rounded-md bg-sky-100 text-sky-900">y = f(x − h)</span>
+              <span class="font-bold text-emerald-950 text-base">Աճող ֆունկցիա</span>
+              <span class="math-badge px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 font-bold text-xs">k &gt; 0</span>
             </div>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Ուշադիր եղիր նշանին։ Բանաձևում գրված է <span class="math-badge font-semibold">(x − h)</span>.
+              Երբ <span class="math-badge font-semibold">k &gt; 0</span>, <span class="math-badge">x</span>-ի մեծացման հետ <span class="math-badge">y</span>-ը նույնպես մեծանում է։ Ձախից աջ նայելիս ուղիղը բարձրանում է վեր՝ <span class="math-badge">Ox</span> առանցքի դրական ուղղության հետ կազմելով սուր անկյուն։
             </p>
-            <ul class="space-y-1.5 text-sm text-slate-700">
-              <li>• Եթե գրված է <span class="math-badge font-semibold">f(x − 3)</span>, ապա <span class="math-badge font-semibold">h = +3</span> → գրաֆիկը շարժվում է <strong>3 միավոր դեպի աջ</strong>։</li>
-              <li>• Եթե գրված է <span class="math-badge font-semibold">f(x + 3) = f(x − (−3))</span>, ապա <span class="math-badge font-semibold">h = −3</span> → գրաֆիկը շարժվում է <strong>3 միավոր դեպի ձախ</strong>։</li>
-            </ul>
+            <div class="text-xs font-semibold text-emerald-800 math-badge">Օրինակ՝ y = 2x + 1 (k = 2 &gt; 0)</div>
           </div>
 
-          <!-- Vertical Shift Rule -->
-          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-5 space-y-3">
+          <!-- k < 0 -->
+          <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-5 space-y-2.5">
             <div class="flex items-center justify-between">
-              <h4 class="font-bold text-amber-950 text-base">2. Տեղաշարժ Oy առանցքի երկայնքով (k)</h4>
-              <span class="math-badge text-xs font-bold px-2.5 py-1 rounded-md bg-amber-100 text-amber-900">y = f(x) + k</span>
+              <span class="font-bold text-rose-950 text-base">Նվազող ֆունկցիա</span>
+              <span class="math-badge px-2.5 py-1 rounded-lg bg-rose-100 text-rose-900 font-bold text-xs">k &lt; 0</span>
             </div>
             <p class="text-sm text-slate-700 leading-relaxed">
-              Արտաքին գումարելին աշխատում է ուղիղ իր նշանով՝ բարձրացնելով կամ իջեցնելով գրաֆիկի յուրաքանչյուր կետ։
+              Երբ <span class="math-badge font-semibold">k &lt; 0</span>, <span class="math-badge">x</span>-ի մեծացման հետ <span class="math-badge">y</span>-ը փոքրանում է։ Ձախից աջ նայելիս ուղիղը իջնում է վար՝ <span class="math-badge">Ox</span> առանցքի դրական ուղղության հետ կազմելով բութ անկյուն։
             </p>
-            <ul class="space-y-1.5 text-sm text-slate-700">
-              <li>• Եթե գրված է <span class="math-badge font-semibold">f(x) + 4</span>, ապա <span class="math-badge font-semibold">k = +4</span> → գրաֆիկը շարժվում է <strong>4 միավոր դեպի վեր</strong>։</li>
-              <li>• Եթե գրված է <span class="math-badge font-semibold">f(x) − 2</span>, ապա <span class="math-badge font-semibold">k = −2</span> → գրաֆիկը շարժվում է <strong>2 միավոր դեպի վար</strong>։</li>
-            </ul>
+            <div class="text-xs font-semibold text-rose-800 math-badge">Օրինակ՝ y = −3x + 4 (k = −3 &lt; 0)</div>
           </div>
+
+          <!-- k = 0 -->
+          <div class="rounded-xl bg-slate-100/80 border border-slate-200 p-5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-base">Հաստատուն ֆունկցիա</span>
+              <span class="math-badge px-2.5 py-1 rounded-lg bg-slate-200 text-slate-900 font-bold text-xs">k = 0</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Երբ <span class="math-badge font-semibold">k = 0</span>, բանաձևը ստանում է <span class="math-badge font-semibold">y = b</span> տեսքը։ Գրաֆիկը հորիզոնական ուղիղ է՝ զուգահեռ <span class="math-badge">Ox</span> առանցքին, որն անցնում է <span class="math-badge">(0, b)</span> կետով։
+            </p>
+            <div class="text-xs font-semibold text-slate-700 math-badge">Օրինակ՝ y = 3 (k = 0, b = 3)</div>
+          </div>
+        </div>
+
+        <!-- Special Case: Direct Proportionality y = kx -->
+        <div class="rounded-2xl bg-indigo-50/70 border border-indigo-200 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">Հատուկ դեպք (b = 0)</span>
+              <span class="math-badge px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-bold">y = kx</span>
+            </div>
+            <h4 class="text-base sm:text-lg font-bold text-slate-900">
+              Ուղիղ համեմատականություն
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed max-w-3xl">
+              Երբ <span class="math-badge font-semibold">b = 0</span>, ստանում ենք <span class="math-badge font-bold text-indigo-900">y = kx</span> ֆունկցիան։ Նրա գրաֆիկը միշտ անցնում է կոորդինատների սկզբնակետով՝ <span class="math-badge font-bold">(0, 0)</span> կետով։ Հենց այս ուղիղն է համարվում <strong>ելակետային (բազային) գրաֆիկ</strong>, որի տեղաշարժերով ստանում ենք մյուս բոլոր զուգահեռ ուղիղները։
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="applyPresetToGraph(2, 0, 0)"
+            class="shrink-0 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm transition shadow-2xs"
+          >
+            Դիտել y = 2x գրաֆիկը →
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: Concrete Worked Examples -->
-    <section id="examples" class="scroll-mt-24 space-y-8">
+    <!-- Section 2: Coordinate Axis Shift Rules for Linear Functions -->
+    <section id="shifts" class="scroll-mt-24 space-y-8">
       <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 2 • Քայլ առ քայլ օրինակներ</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 2 • Տեղաշարժեր կոորդինատային առանցքներով</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Կոնկրետ օրինակների վերլուծություն
+          Ինչպե՞ս է տեղաշարժվում գծային ֆունկցիայի գրաֆիկը
         </h2>
-        <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Տեսնենք, թե ինչպես է ելակետային գրաֆիկի բանաձևը, գագաթը կամ ասիմպտոտները վերափոխվում տեղաշարժի արդյունքում։
+        <p class="text-slate-600 max-w-4xl text-sm sm:text-base leading-relaxed">
+          Երբ <span class="math-badge font-semibold text-slate-800">y = kx</span> ուղիղը տեղաշարժում ենք կոորդինատային առանցքների երկայնքով, նրա անկյունային գործակիցը (<span class="math-badge font-semibold">k</span>) չի փոխվում, ուստի ստացված ուղիղը միշտ <strong>զուգահեռ</strong> է ելակետային ուղղին։
         </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Example 1: Quadratic -->
-        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4">
+        <!-- Vertical Shift along Oy -->
+        <div class="bg-white rounded-2xl border border-amber-200 p-6 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-amber-800">1. Ուղղահայաց տեղաշարժ (Oy)</span>
+            <span class="math-badge px-2.5 py-1 rounded-lg bg-amber-100 text-amber-950 font-bold text-xs">y = kx + b</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Տեղաշարժ Oy առանցքի երկայնքով</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <span class="math-badge font-semibold">y = kx + b</span> գրաֆիկը ստացվում է <span class="math-badge font-semibold">y = kx</span> ուղղից՝ <span class="math-badge">Oy</span> առանցքի երկայնքով զուգահեռ տեղափոխությամբ.
+          </p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>• Եթե <span class="math-badge font-semibold">b &gt; 0</span> → տեղաշարժվում է <strong>b միավոր դեպի վեր</strong>։</li>
+            <li>• Եթե <span class="math-badge font-semibold">b &lt; 0</span> → տեղաշարժվում է <strong>|b| միավոր դեպի վար</strong>։</li>
+          </ul>
+          <div class="pt-2 text-xs text-amber-900 bg-amber-50 rounded-xl p-3 math-badge">
+            Օրինակ՝ y = 2x + 3 ուղիղը y = 2x ուղիղն է՝ 3 միավոր վեր բարձրացրած։
+          </div>
+        </div>
+
+        <!-- Horizontal Shift along Ox -->
+        <div class="bg-white rounded-2xl border border-sky-200 p-6 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-sky-800">2. Հորիզոնական տեղաշարժ (Ox)</span>
+            <span class="math-badge px-2.5 py-1 rounded-lg bg-sky-100 text-sky-950 font-bold text-xs">y = k(x − h)</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Տեղաշարժ Ox առանցքի երկայնքով</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Երբ <span class="math-badge font-semibold">x</span>-ի փոխարեն տեղադրում ենք <span class="math-badge font-semibold">(x − h)</span>, ուղիղը շարժվում է <span class="math-badge">Ox</span> առանցքի երկայնքով և անցնում է <span class="math-badge font-bold">(h, 0)</span> կետով.
+          </p>
+          <ul class="space-y-1.5 text-sm text-slate-700">
+            <li>• Եթե <span class="math-badge font-semibold">h &gt; 0</span>, օրինակ <span class="math-badge">y = k(x − 3)</span> → <strong>3 միավոր դեպի աջ</strong>։</li>
+            <li>• Եթե <span class="math-badge font-semibold">h &lt; 0</span>, օրինակ <span class="math-badge">y = k(x + 3)</span> → <strong>3 միավոր դեպի ձախ</strong>։</li>
+          </ul>
+          <div class="pt-2 text-xs text-sky-950 bg-sky-50 rounded-xl p-3 math-badge">
+            Նկատիր՝ y = 2(x − 3) = 2x − 6. այսինքն՝ 3 միավոր աջ շարժելը նույնն է, ինչ 6 միավոր վար իջեցնելը։
+          </div>
+        </div>
+
+        <!-- Combined Shift & Parallel Lines Condition -->
+        <div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase text-indigo-800">3. Համակցված և զուգահեռություն</span>
+            <span class="math-badge px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-950 font-bold text-xs">k₁ = k₂</span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">y = k(x − h) + b և զուգահեռ ուղիղներ</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Երբ կիրառում ենք երկու տեղաշարժերը միասին՝ <span class="math-badge font-semibold">y = k(x − h) + b</span>, նախկին <span class="math-badge">(0, 0)</span> կետը տեղափոխվում է <span class="math-badge font-bold text-indigo-700">(h, b)</span> կետը, իսկ փակագծերը բացելիս ստանում ենք՝
+          </p>
+          <div class="rounded-xl bg-indigo-50 p-3 text-xs font-bold text-indigo-950 math-badge text-center">
+            y = kx + (b − kh)
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            <strong>Զուգահեռության պայման.</strong> <span class="math-badge">y = k₁x + b₁</span> և <span class="math-badge">y = k₂x + b₂</span> ուղիղները զուգահեռ են այն և միայն այն դեպքում, երբ <strong>k₁ = k₂</strong> (և <span class="math-badge">b₁ ≠ b₂</span>)։
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Concrete Numerical Worked Examples -->
+    <section id="examples" class="scroll-mt-24 space-y-8">
+      <div class="space-y-2">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 3 • Լուծված օրինակներ</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+          Կոնկրետ թվային օրինակներ՝ քայլ առ քայլ
+        </h2>
+        <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
+          Դիտարկենք երեք օրինակ՝ հաշվելով աճման/նվազման բնույթը, կոորդինատային առանցքների հետ հատման կետերը և տեղաշարժերը։
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Example 1: y = 2x - 4 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">Օրինակ 1 • Պարաբոլ</span>
-              <span class="math-badge text-xs text-slate-500">h = 2, k = −3</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">Օրինակ 1 • Աճող ուղիղ</span>
+              <span class="math-badge text-xs text-slate-500">k = 2, b = −4</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 math-badge">
-              y = (x − 2)² − 3
+            <h3 class="text-xl font-bold text-slate-900 math-badge">
+              y = 2x − 4
             </h3>
             <ol class="space-y-2 text-sm text-slate-600 list-decimal list-inside leading-relaxed">
-              <li><strong>Ելակետային ֆունկցիա.</strong> <span class="math-badge font-semibold text-slate-800">y = x²</span>, գագաթը՝ <span class="math-badge font-semibold">(0, 0)</span>։</li>
-              <li><strong>Հորիզոնական շարժ.</strong> <span class="math-badge">(x − 2)²</span> ցույց է տալիս <span class="math-badge">h = 2</span> → <strong>2 միավոր աջ</strong>։</li>
-              <li><strong>Ուղղահայաց շարժ.</strong> <span class="math-badge">−3</span> ցույց է տալիս <span class="math-badge">k = −3</span> → <strong>3 միավոր վար</strong>։</li>
-              <li><strong>Նոր գագաթ.</strong> <span class="math-badge font-bold text-indigo-700">(2, −3)</span>, առանցքային կետեր՝ <span class="math-badge">(1, −2)</span> և <span class="math-badge">(3, −2)</span>։</li>
+              <li><strong>Գործակիցներ.</strong> <span class="math-badge font-semibold">k = 2 &gt; 0</span> (ֆունկցիան <strong>աճող</strong> է), <span class="math-badge font-semibold">b = −4</span>։</li>
+              <li><strong>Oy առանցքի հետ հատումը (<span class="math-badge">x = 0</span>).</strong> <span class="math-badge">y = 2(0) − 4 = −4</span> → կետը՝ <span class="math-badge font-bold text-indigo-700">(0, −4)</span>։</li>
+              <li><strong>Ox առանցքի հետ հատումը (<span class="math-badge">y = 0</span>).</strong> <span class="math-badge">2x − 4 = 0 ⇒ x = 2</span> → կետը՝ <span class="math-badge font-bold text-indigo-700">(2, 0)</span>։</li>
+              <li><strong>Տեղաշարժ.</strong> Ստացվում է <span class="math-badge">y = 2x</span> ուղիղը <strong>4 միավոր դեպի վար</strong> իջեցնելով (կամ 2 միավոր աջ շարժելով)։</li>
             </ol>
           </div>
           <button
             type="button"
-            onclick="applyPresetToGraph('quadratic', 2, -3)"
+            onclick="applyPresetToGraph(2, 0, -4)"
             class="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs sm:text-sm transition"
           >
-            Տեսնել ինտերակտիվ գրաֆիկում →
+            Բացել գրաֆիկում →
           </button>
         </article>
 
-        <!-- Example 2: Hyperbola -->
-        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4">
+        <!-- Example 2: y = -x + 3 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-sky-100 text-sky-800">Օրինակ 2 • Հիպերբոլ</span>
-              <span class="math-badge text-xs text-slate-500">h = −1, k = 2</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-900">Օրինակ 2 • Նվազող ուղիղ</span>
+              <span class="math-badge text-xs text-slate-500">k = −1, b = 3</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 math-badge">
-              y = 1 / (x + 1) + 2
+            <h3 class="text-xl font-bold text-slate-900 math-badge">
+              y = −x + 3
             </h3>
             <ol class="space-y-2 text-sm text-slate-600 list-decimal list-inside leading-relaxed">
-              <li><strong>Ելակետային ֆունկցիա.</strong> <span class="math-badge font-semibold text-slate-800">y = 1/x</span>, ասիմպտոտներ՝ <span class="math-badge">x = 0</span> և <span class="math-badge">y = 0</span>։</li>
-              <li><strong>Հորիզոնական շարժ.</strong> <span class="math-badge">x + 1 = x − (−1)</span>, ուստի <span class="math-badge">h = −1</span> → <strong>1 միավոր ձախ</strong>։</li>
-              <li><strong>Ուղղահայաց շարժ.</strong> <span class="math-badge">+2</span> նշանակում է <span class="math-badge">k = 2</span> → <strong>2 միավոր վեր</strong>։</li>
-              <li><strong>Նոր ասիմպտոտներ.</strong> Ուղղահայաց՝ <span class="math-badge font-bold text-sky-700">x = −1</span>, հորիզոնական՝ <span class="math-badge font-bold text-sky-700">y = 2</span>։</li>
+              <li><strong>Գործակիցներ.</strong> <span class="math-badge font-semibold">k = −1 &lt; 0</span> (ֆունկցիան <strong>նվազող</strong> է), <span class="math-badge font-semibold">b = 3</span>։</li>
+              <li><strong>Oy առանցքի հետ հատումը (<span class="math-badge">x = 0</span>).</strong> <span class="math-badge">y = −0 + 3 = 3</span> → կետը՝ <span class="math-badge font-bold text-indigo-700">(0, 3)</span>։</li>
+              <li><strong>Ox առանցքի հետ հատումը (<span class="math-badge">y = 0</span>).</strong> <span class="math-badge">−x + 3 = 0 ⇒ x = 3</span> → կետը՝ <span class="math-badge font-bold text-indigo-700">(3, 0)</span>։</li>
+              <li><strong>Տեղաշարժ.</strong> Ստացվում է <span class="math-badge">y = −x</span> ուղիղը <strong>3 միավոր դեպի վեր</strong> բարձրացնելով։</li>
             </ol>
           </div>
           <button
             type="button"
-            onclick="applyPresetToGraph('inverse', -1, 2)"
-            class="w-full py-2.5 px-4 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs sm:text-sm transition"
+            onclick="applyPresetToGraph(-1, 0, 3)"
+            class="w-full py-2.5 px-4 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold text-xs sm:text-sm transition"
           >
-            Տեսնել ինտերակտիվ գրաֆիկում →
+            Բացել գրաֆիկում →
           </button>
         </article>
 
-        <!-- Example 3: Absolute Value -->
-        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs flex flex-col justify-between space-y-4">
+        <!-- Example 3: y = 2(x - 3) + 1 -->
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between space-y-4">
           <div class="space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Օրինակ 3 • Մոդուլ</span>
-              <span class="math-badge text-xs text-slate-500">h = −3, k = 1</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">Օրինակ 3 • Համակցված շարժ</span>
+              <span class="math-badge text-xs text-slate-500">k = 2, h = 3, b = 1</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 math-badge">
-              y = |x + 3| + 1
+            <h3 class="text-xl font-bold text-slate-900 math-badge">
+              y = 2(x − 3) + 1
             </h3>
             <ol class="space-y-2 text-sm text-slate-600 list-decimal list-inside leading-relaxed">
-              <li><strong>Ելակետային ֆունկցիա.</strong> <span class="math-badge font-semibold text-slate-800">y = |x|</span>, V-գագաթը՝ <span class="math-badge">(0, 0)</span>։</li>
-              <li><strong>Հորիզոնական շարժ.</strong> <span class="math-badge">|x + 3|</span> → <span class="math-badge">h = −3</span> (<strong>3 միավոր ձախ</strong>)։</li>
-              <li><strong>Ուղղահայաց շարժ.</strong> <span class="math-badge">+1</span> → <span class="math-badge">k = 1</span> (<strong>1 միավոր վեր</strong>)։</li>
-              <li><strong>Նոր գագաթ.</strong> <span class="math-badge font-bold text-amber-800">(−3, 1)</span>, ճյուղերը՝ դեպի վեր (<span class="math-badge">y ≥ 1</span>)։</li>
+              <li><strong>Տեղաշարժերը.</strong> <span class="math-badge">y = 2x</span> ուղիղը տեղաշարժում ենք <strong>3 միավոր աջ</strong> (<span class="math-badge">h = 3</span>) և <strong>1 միավոր վեր</strong> (<span class="math-badge">b = 1</span>)։</li>
+              <li><strong>Հենակետ.</strong> <span class="math-badge">(0, 0)</span> կետը տեղափոխվում է <span class="math-badge font-bold text-indigo-700">(3, 1)</span> կետը։</li>
+              <li><strong>Պարզեցված տեսք.</strong> <span class="math-badge">y = 2x − 6 + 1 = 2x − 5</span>։</li>
+              <li><strong>Հատման կետեր.</strong> Oy-ի հետ՝ <span class="math-badge font-bold">(0, −5)</span>, Ox-ի հետ՝ <span class="math-badge font-bold">(2.5, 0)</span>։</li>
             </ol>
           </div>
           <button
             type="button"
-            onclick="applyPresetToGraph('abs', -3, 1)"
+            onclick="applyPresetToGraph(2, 3, 1)"
             class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs sm:text-sm transition"
           >
-            Տեսնել ինտերակտիվ գրաֆիկում →
+            Բացել գրաֆիկում →
           </button>
         </article>
       </div>
     </section>
 
-    <!-- Section 3: Interactive Coordinate Plane Grapher -->
+    <!-- Section 4: Interactive Linear Grapher (HTML5 Canvas) -->
     <section id="interactive-graph" class="scroll-mt-24 space-y-6">
       <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div class="space-y-2">
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 3 • Լաբորատորիա</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 4 • Ինտերակտիվ լաբորատորիա</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-            Ինտերակտիվ կոորդինատային գրաֆիկ
+            Գծային ֆունկցիայի ինտերակտիվ գրաֆիկ
           </h2>
           <p class="text-slate-600 max-w-2xl text-sm sm:text-base">
-            Ընտրիր հիմնական ֆունկցիան, փոխիր <span class="math-badge font-semibold">h</span> և <span class="math-badge font-semibold">k</span> արժեքները սահիկներով կամ թվային դաշտերով, կամ քաշիր կտավը՝ հարթությունը դիտելու համար։
+            Փոխիր <span class="math-badge font-bold text-emerald-700">k</span>, <span class="math-badge font-bold text-sky-700">h</span> և <span class="math-badge font-bold text-amber-700">b</span> սահիկները՝ տեսնելու համար, թե ինչպես է շարժվում <span class="math-badge font-semibold">y = k(x − h) + b</span> ուղիղը՝ համեմատած բազային <span class="math-badge font-semibold">y = kx</span> ուղղի հետ։
           </p>
         </div>
 
-        <!-- Preset Scenarios Bar -->
+        <!-- Quick Presets -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="applyPresetToGraph('quadratic', 3, 2)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs">
-            Պարաբոլ (3, 2)
+          <button type="button" onclick="applyPresetToGraph(1, 0, 0)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs math-badge">
+            y = x
           </button>
-          <button type="button" onclick="applyPresetToGraph('inverse', 2, -1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs">
-            Հիպերբոլ (2, −1)
+          <button type="button" onclick="applyPresetToGraph(2, 0, -4)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs math-badge">
+            y = 2x − 4
           </button>
-          <button type="button" onclick="applyPresetToGraph('sqrt', -2, 1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs">
-            Քառ. արմատ (−2, 1)
+          <button type="button" onclick="applyPresetToGraph(-1, 0, 3)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs math-badge">
+            y = −x + 3
           </button>
-          <button type="button" onclick="applyPresetToGraph('abs', -2, -2)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs">
-            Մոդուլ (−2, −2)
+          <button type="button" onclick="applyPresetToGraph(2, 3, 1)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs math-badge">
+            y = 2(x − 3) + 1
+          </button>
+          <button type="button" onclick="applyPresetToGraph(0, 0, 2)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-400 text-xs font-semibold text-slate-700 transition shadow-2xs math-badge">
+            y = 2 (հաստատուն)
           </button>
           <button type="button" onclick="resetGraphControls()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
             Զրոյացնել
@@ -485,23 +517,39 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Controls Panel -->
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-5">
-          <!-- Base Function Selector -->
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-5">
+          <!-- Slope k -->
           <div class="space-y-2">
-            <label for="base-func-select" class="block text-sm font-bold text-slate-800">
-              1. Ընտրել ելակետային ֆունկցիան
-            </label>
-            <select
-              id="base-func-select"
-              onchange="handleGraphControlChange()"
-              class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-            >
-              <option value="quadratic">Քառակուսային՝ y = x²</option>
-              <option value="inverse">Հակադարձ համեմատական՝ y = 1/x</option>
-              <option value="abs">Մոդուլային՝ y = |x|</option>
-              <option value="sqrt">Քառակուսի արմատ՝ y = √x</option>
-              <option value="linear">Գծային՝ y = x</option>
-            </select>
+            <div class="flex items-center justify-between">
+              <label for="k-slider" class="text-sm font-bold text-emerald-900">
+                1. Անկյունային գործակից (k)
+              </label>
+              <input
+                id="k-number"
+                type="number"
+                step="0.5"
+                min="-5"
+                max="5"
+                value="1"
+                oninput="syncParamFromNumber('k', this.value)"
+                class="w-20 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-sm font-bold text-emerald-800 math-badge focus:border-emerald-500 focus:outline-none"
+              />
+            </div>
+            <input
+              id="k-slider"
+              type="range"
+              step="0.5"
+              min="-5"
+              max="5"
+              value="1"
+              oninput="syncParamFromSlider('k', this.value)"
+              class="w-full cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-slate-500 math-badge">
+              <span>−5 (նվազող)</span>
+              <span>0 (հորիզոնական)</span>
+              <span>+5 (աճող)</span>
+            </div>
           </div>
 
           <!-- Horizontal Shift h -->
@@ -514,10 +562,10 @@
                 id="h-number"
                 type="number"
                 step="0.5"
-                min="-8"
-                max="8"
+                min="-6"
+                max="6"
                 value="0"
-                oninput="syncHFromNumber(this.value)"
+                oninput="syncParamFromNumber('h', this.value)"
                 class="w-20 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-sm font-bold text-sky-800 math-badge focus:border-sky-500 focus:outline-none"
               />
             </div>
@@ -525,109 +573,125 @@
               id="h-slider"
               type="range"
               step="0.5"
-              min="-8"
-              max="8"
+              min="-6"
+              max="6"
               value="0"
-              oninput="syncHFromSlider(this.value)"
+              oninput="syncParamFromSlider('h', this.value)"
               class="w-full cursor-pointer"
             />
             <div class="flex justify-between text-[11px] text-slate-500 math-badge">
-              <span>−8 (ձախ)</span>
+              <span>−6 (ձախ)</span>
               <span>0</span>
-              <span>+8 (աջ)</span>
+              <span>+6 (աջ)</span>
             </div>
           </div>
 
-          <!-- Vertical Shift k -->
+          <!-- Vertical Shift b -->
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label for="k-slider" class="text-sm font-bold text-amber-900">
-                3. Ուղղահայաց տեղաշարժ (k)
+              <label for="b-slider" class="text-sm font-bold text-amber-900">
+                3. Ուղղահայաց տեղաշարժ (b)
               </label>
               <input
-                id="k-number"
+                id="b-number"
                 type="number"
                 step="0.5"
-                min="-8"
-                max="8"
+                min="-6"
+                max="6"
                 value="0"
-                oninput="syncKFromNumber(this.value)"
+                oninput="syncParamFromNumber('b', this.value)"
                 class="w-20 rounded-lg border border-slate-300 px-2.5 py-1 text-right text-sm font-bold text-amber-800 math-badge focus:border-amber-500 focus:outline-none"
               />
             </div>
             <input
-              id="k-slider"
+              id="b-slider"
               type="range"
               step="0.5"
-              min="-8"
-              max="8"
+              min="-6"
+              max="6"
               value="0"
-              oninput="syncKFromSlider(this.value)"
+              oninput="syncParamFromSlider('b', this.value)"
               class="w-full cursor-pointer"
             />
             <div class="flex justify-between text-[11px] text-slate-500 math-badge">
-              <span>−8 (վար)</span>
+              <span>−6 (վար)</span>
               <span>0</span>
-              <span>+8 (վեր)</span>
+              <span>+6 (վեր)</span>
             </div>
           </div>
 
           <!-- Visibility Toggles -->
           <div class="pt-2 border-t border-slate-100 space-y-2.5">
             <label class="flex items-center justify-between gap-2 text-sm text-slate-700 cursor-pointer">
-              <span>Ցուցադրել ելակետային գրաֆիկը (կետագիծ)</span>
+              <span>Ցուցադրել բազային y = kx ուղիղը (կետագիծ)</span>
               <input
                 id="show-base-toggle"
                 type="checkbox"
                 checked
-                onchange="handleGraphControlChange()"
+                onchange="drawCoordinatePlane()"
                 class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
               />
             </label>
             <label class="flex items-center justify-between gap-2 text-sm text-slate-700 cursor-pointer">
-              <span>Ցուցադրել բնութագրական կետ / ասիմպտոտ</span>
+              <span>Նշել Ox և Oy հատման կետերն ու (h, b) կետը</span>
               <input
                 id="show-markers-toggle"
                 type="checkbox"
                 checked
-                onchange="handleGraphControlChange()"
+                onchange="drawCoordinatePlane()"
                 class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
               />
             </label>
           </div>
 
-          <!-- Live Equations & Key Feature Readout -->
+          <!-- Live Equations & Monotonicity Readout -->
           <div class="rounded-xl bg-slate-900 text-white p-4 space-y-2.5">
-            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
-              Ստացված բանաձևը
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">
+                Ընթացիկ բանաձևը
+              </span>
+              <span id="monotonicity-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">
+                Աճող (k &gt; 0)
+              </span>
             </div>
             <div id="shifted-formula-display" class="math-badge text-lg font-bold text-indigo-300 break-words">
-              y = x²
+              y = x
+            </div>
+            <div id="standard-formula-display" class="math-badge text-xs text-slate-300">
+              Ստանդարտ տեսք՝ y = x
             </div>
             <div id="base-formula-display" class="math-badge text-xs text-slate-400">
-              Ելակետային՝ y = x²
+              Բազային ուղիղ՝ y = x
             </div>
-            <div id="key-feature-display" class="pt-2 border-t border-slate-800 text-xs text-emerald-300 font-medium leading-relaxed">
-              Գագաթ՝ (0, 0)
+            <div id="intercepts-display" class="pt-2 border-t border-slate-800 text-xs text-amber-300 font-medium leading-relaxed math-badge">
+              Ox հատում՝ (0, 0) • Oy հատում՝ (0, 0)
             </div>
           </div>
         </div>
 
         <!-- Canvas Visualization Panel -->
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-            <div class="flex flex-wrap items-center gap-4">
+            <div class="flex flex-wrap items-center gap-3.5">
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-3 h-3 rounded-full bg-indigo-600 inline-block"></span>
-                <span>Տեղաշարժված գրաֆիկ</span>
+                <span>Տեղաշարժված ուղիղ</span>
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <span class="w-4 border-t-2 border-dashed border-slate-400 inline-block"></span>
-                <span>Ելակետային գրաֆիկ</span>
+                <span>Բազային y = kx</span>
               </span>
               <span class="inline-flex items-center gap-1.5">
-                <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                <span>Գագաթ / Սկզբնակետ</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                <span>Oy հատում</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>
+                <span>Ox հատում</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>
+                <span>Հենակետ (h, b)</span>
               </span>
             </div>
             <div class="flex items-center gap-1.5">
@@ -642,69 +706,100 @@
           </div>
 
           <p id="shift-summary-text" class="text-xs sm:text-sm text-slate-700 bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-2.5">
-            Տեղաշարժ չկա (h = 0, k = 0)։ Գրաֆիկը համընկնում է ելակետային ֆունկցիայի գրաֆիկին։
+            Տեղաշարժ չկա (h = 0, b = 0)։ Գրաֆիկը համընկնում է y = x ուղիղ համեմատականության ուղղին։
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Real-Life Connections -->
+    <!-- Section 5: Real-Life Connections (Linear Function Only) -->
     <section id="real-life" class="scroll-mt-24 space-y-8">
       <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 4 • Կիրառություններ</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 5 • Կիրառություններ</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Կապը առօրյա կյանքի հետ
+          Գծային ֆունկցիան առօրյա կյանքում
         </h2>
         <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Ֆունկցիաների տեղաշարժերը պարզապես գեղեցիկ գծագրեր չեն. դրանք օգնում են նկարագրել իրական երևույթներ՝ սկսած կամուրջների կառուցվածքից մինչև սակագներ և ջերմաստիճան։
+          Ամենուր, որտեղ որևէ մեծություն փոխվում է հաստատուն արագությամբ (<span class="math-badge font-semibold">k</span>) և ունի սկզբնական արժեք (<span class="math-badge font-semibold">b</span>), գործում է <span class="math-badge font-bold text-slate-800">y = kx + b</span> գծային ֆունկցիան։
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- Real-Life Card 1: Parabolic Arch / Trajectory -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <div class="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg">
-            ⌒
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Real-Life 1: Taxi Fare -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm math-badge">
+              +b
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Տաքսու ուղեվարձի հաշվարկ</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Եթե տաքսու նստելավարձը <span class="math-badge font-semibold">600</span> դրամ է (<span class="math-badge">b = 600</span>), իսկ յուրաքանչյուր կիլոմետրը արժե <span class="math-badge font-semibold">100</span> դրամ (<span class="math-badge">k = 100</span>), ապա արժեքը կլինի <span class="math-badge font-bold text-slate-800">y = 100x + 600</span>։ Սա <span class="math-badge">y = 100x</span> ուղիղն է՝ <span class="math-badge">600</span> միավոր վեր բարձրացրած։
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Կամուրջներ, կամարներ և նետման հետագիծ</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Երբ մարմինը նետվում է կամ կառուցվում է պարաբոլաձև կամար, առավելագույն բարձրությունը և հեռավորությունը նկարագրվում են <span class="math-badge font-semibold text-slate-800">y = a(x − h)² + k</span> բանաձևով, որտեղ <span class="math-badge font-semibold">(h, k)</span>-ն ամենաբարձր կետի կոորդինատներն են։
-          </p>
+          <div class="pt-2 border-t border-slate-100 text-xs font-semibold text-emerald-700 math-badge">
+            k = 100 &gt; 0 (աճող) • Oy հատում՝ (0, 600)
+          </div>
         </div>
 
-        <!-- Real-Life Card 2: Inverse Relation / Speed & Time / Pricing -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <div class="w-11 h-11 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold text-lg">
-            1/x
+        <!-- Real-Life 2: Phone Battery Discharge -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center font-bold text-sm math-badge">
+              −kx
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Հեռախոսի մարտկոցի լիցքաթափում</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Եթե հեռախոսը լիցքավորված է <span class="math-badge font-semibold">100%</span>-ով (<span class="math-badge">b = 100</span>) և յուրաքանչյուր ժամում ծախսում է <span class="math-badge font-semibold">12%</span> (<span class="math-badge">k = −12</span>), ապա մնացած լիցքը <span class="math-badge font-bold text-slate-800">y = −12x + 100</span> է։
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Հակադարձ կախվածություններ և ասիմպտոտներ</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Օրինակ՝ եթե թիմային աշխատանքի ընդհանուր ժամանակը կամ միավոր արժեքի բաշխումը մոտենում է որոշակի սահմանի՝ <span class="math-badge font-semibold text-slate-800">y = k / (x − h) + b</span> տեսքի կախվածությունները ցույց են տալիս, թե ինչպես է շեմային արժեքը (<span class="math-badge">h</span>, <span class="math-badge">b</span>) տեղաշարժում հիպերբոլի ասիմպտոտները։
-          </p>
+          <div class="pt-2 border-t border-slate-100 text-xs font-semibold text-rose-700 math-badge">
+            k = −12 &lt; 0 (նվազող) • Ox հատում՝ (8.33, 0)
+          </div>
         </div>
 
-        <!-- Real-Life Card 3: Tariffs, Delivery & Temperature -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg">
-            +k
+        <!-- Real-Life 3: Water Tank Filling -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-sm math-badge">
+              x−h
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Ջրամբարի լցվելը ուշացումով</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Եթե ծորակը բացվում է <span class="math-badge font-semibold">2</span> րոպե ուշ (<span class="math-badge">h = 2</span>) և լցնում է րոպեում <span class="math-badge font-semibold">5</span> լիտր ջուր, ապա ջրի ծավալը <span class="math-badge font-bold text-slate-800">y = 5(x − 2)</span> է (<span class="math-badge">x ≥ 2</span>)՝ <span class="math-badge">Ox</span> առանցքով <span class="math-badge">2</span> միավոր աջ տեղաշարժված։
+            </p>
           </div>
-          <h3 class="text-lg font-bold text-slate-900">Առաքման վճար, սակագներ և ջերմաստիճան</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Եթե առաքման հիմնական գումարին ավելանում է ֆիքսված վճար <span class="math-badge font-semibold">k</span> կամ ջերմաստիճանային սենսորն ունի տրամաչափման շեղում <span class="math-badge font-semibold">k</span>, ապա ամբողջ գրաֆիկը պարզապես տեղաշարժվում է <span class="math-badge">k</span> միավորով վեր կամ վար։
-          </p>
+          <div class="pt-2 border-t border-slate-100 text-xs font-semibold text-sky-700 math-badge">
+            k = 5, h = 2 • Ox հատում՝ (2, 0)
+          </div>
+        </div>
+
+        <!-- Real-Life 4: Uniform Motion -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3 flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center font-bold text-sm math-badge">
+              vt+s₀
+            </div>
+            <h3 class="text-base font-bold text-slate-900">Հավասարաչափ ուղղագիծ շարժում</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Եթե մեքենան արդեն անցել է <span class="math-badge font-semibold">15</span> կմ (<span class="math-badge">b = 15</span>) և շարունակում է շարժվել <span class="math-badge font-semibold">60</span> կմ/ժ հաստատուն արագությամբ (<span class="math-badge">k = 60</span>), ապա ճանապարհը <span class="math-badge font-bold text-slate-800">s(t) = 60t + 15</span> գծային ֆունկցիա է։
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 text-xs font-semibold text-indigo-700 math-badge">
+            k = 60 (արագություն) • b = 15 (սկզբնակետ)
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Interactive Game Quiz -->
+    <!-- Section 6: Gamified Interactive Quiz (Linear Functions Only) -->
     <section id="game-quiz" class="scroll-mt-24 space-y-6">
       <div class="space-y-2">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 5 • Ստուգենք գիտելիքները</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Բաժին 6 • Ստուգենք գիտելիքները</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
-          Խաղային թեստ՝ «Տեղաշարժերի վարպետ»
+          Խաղային թեստ՝ «Գծային ֆունկցիայի վարպետ»
         </h2>
         <p class="text-slate-600 max-w-3xl text-sm sm:text-base">
-          Պատասխանիր հարցերին, հավաքիր միավորներ (XP) և պահպանիր շարքը։ Յուրաքանչյուր հարցից հետո կտեսնես կարճ բացատրություն։
+          Պատասխանիր գծային ֆունկցիային, <span class="math-badge font-semibold">k</span> և <span class="math-badge font-semibold">b</span> գործակիցներին, ուղիղների զուգահեռությանը և առանցքներով տեղաշարժերին վերաբերող 7 հարցերին։
         </p>
       </div>
 
@@ -713,7 +808,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-100">
           <div class="flex flex-wrap items-center gap-3">
             <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-800 font-bold text-xs sm:text-sm math-badge">
-              Հարց՝ <span id="quiz-progress-text">1 / 6</span>
+              Հարց՝ <span id="quiz-progress-text">1 / 7</span>
             </span>
             <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-xs sm:text-sm math-badge">
               Միավորներ (XP)՝ <span id="quiz-score-text">0</span>
@@ -746,7 +841,7 @@
           </div>
 
           <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <!-- Options populated dynamically via JavaScript -->
+            <!-- Populated dynamically -->
           </div>
 
           <!-- Instant Feedback Banner -->
@@ -758,7 +853,7 @@
                 id="quiz-next-btn"
                 type="button"
                 onclick="handleNextQuestion()"
-                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-xs"
+                class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition shadow-2xs"
               >
                 Հաջորդ հարցը →
               </button>
@@ -780,7 +875,7 @@
           </div>
           <div class="flex flex-wrap justify-center gap-4 text-sm font-bold math-badge">
             <div class="px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200">
-              Ճիշտ պատասխաններ՝ <span id="summary-correct-count" class="text-indigo-700">0/6</span>
+              Ճիշտ պատասխաններ՝ <span id="summary-correct-count" class="text-indigo-700">0/7</span>
             </div>
             <div class="px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200">
               Ընդհանուր XP՝ <span id="summary-xp-count" class="text-emerald-700">0</span>
@@ -810,7 +905,7 @@
   <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
       <div>
-        <span class="font-bold text-white">Ֆունկցիաների գրաֆիկներ և կոորդինատային առանցքների տեղաշարժեր</span>
+        <span class="font-bold text-white">Գծային ֆունկցիա և կոորդինատային առանցքների տեղաշարժեր</span>
         <span class="block sm:inline sm:ml-2 text-slate-400">• Նախագծային կրթական էջ</span>
       </div>
       <div class="flex items-center gap-3">
@@ -821,20 +916,20 @@
         >
           Գլխավոր էջ
         </a>
+        <span class="text-slate-500">(Գլխավոր էջի հղումը կավելացվի շուտով)</span>
       </div>
     </div>
   </footer>
 
-  <!-- Complete Application Logic -->
+  <!-- Complete JavaScript Logic -->
   <script>
     /**
-     * Handles clicking the placeholder "Գլխավոր էջ" link without navigating away or using alert().
-     * Displays a helpful inline notice in Armenian explaining that the link will be added soon.
+     * Handles clicking the placeholder "Գլխավոր էջ" link without using alert().
      */
     function handleMainPageClick(event) {
       const link = event.currentTarget;
       const href = link.getAttribute("href") || "";
-      if (href === "#main-page-placeholder" || href.startsWith("#main-page-placeholder")) {
+      if (href === "#" || href === "") {
         event.preventDefault();
         const notice = document.getElementById("main-page-notice");
         if (notice) {
@@ -855,18 +950,16 @@
     }
 
     // =========================================================================
-    // INTERACTIVE COORDINATE PLANE & FUNCTION GRAPH ENGINE
+    // INTERACTIVE LINEAR FUNCTION COORDINATE PLANE ENGINE
     // =========================================================================
 
     const graphState = {
-      funcType: "quadratic",
+      k: 1,
       h: 0,
-      k: 0,
-      showBase: true,
-      showMarkers: true,
-      scale: 42, // pixels per unit at zoom = 1
+      b: 0,
+      scale: 44,
       zoom: 1,
-      panX: 0, // pixel offset from canvas center
+      panX: 0,
       panY: 0,
       isDragging: false,
       dragStartX: 0,
@@ -875,46 +968,8 @@
       startPanY: 0
     };
 
-    const FUNCTION_DEFS = {
-      quadratic: {
-        name: "Քառակուսային",
-        baseLabel: "y = x²",
-        evalBase: (x) => x * x,
-        domainNote: "D(f): (−∞, +∞)",
-        featureType: "vertex"
-      },
-      inverse: {
-        name: "Հակադարձ համեմատական",
-        baseLabel: "y = 1/x",
-        evalBase: (x) => (Math.abs(x) < 1e-6 ? NaN : 1 / x),
-        domainNote: "D(f): x ≠ h",
-        featureType: "asymptote"
-      },
-      abs: {
-        name: "Մոդուլային",
-        baseLabel: "y = |x|",
-        evalBase: (x) => Math.abs(x),
-        domainNote: "D(f): (−∞, +∞)",
-        featureType: "vertex"
-      },
-      sqrt: {
-        name: "Քառակուսի արմատ",
-        baseLabel: "y = √x",
-        evalBase: (x) => (x < 0 ? NaN : Math.sqrt(x)),
-        domainNote: "D(f): x ≥ h",
-        featureType: "vertex"
-      },
-      linear: {
-        name: "Գծային",
-        baseLabel: "y = x",
-        evalBase: (x) => x,
-        domainNote: "D(f): (−∞, +∞)",
-        featureType: "origin"
-      }
-    };
-
     /**
-     * Formats numbers cleanly (e.g., 2 instead of 2.0, -1.5 instead of -1.50).
+     * Cleanly formats numbers without trailing ".00" or "-0".
      */
     function fmtNum(val) {
       const rounded = Math.round(val * 100) / 100;
@@ -922,225 +977,179 @@
     }
 
     /**
-     * Formats signed offset for display inside formulas like (x - 3) or (x + 2).
+     * Builds the shifted linear formula string: y = k(x - h) + b
      */
-    function formatShiftParen(h) {
-      const v = fmtNum(h);
-      if (v === 0) return "x";
-      if (v > 0) return `(x − ${v})`;
-      return `(x + ${Math.abs(v)})`;
-    }
-
-    /**
-     * Formats vertical offset "+ k" or "- |k|".
-     */
-    function formatVerticalTail(k) {
-      const v = fmtNum(k);
-      if (v === 0) return "";
-      if (v > 0) return ` + ${v}`;
-      return ` − ${Math.abs(v)}`;
-    }
-
-    /**
-     * Builds the Armenian/mathematical formula string for the shifted function.
-     */
-    function buildShiftedFormula(type, h, k) {
-      const hv = fmtNum(h);
+    function buildShiftedLinearFormula(k, h, b) {
       const kv = fmtNum(k);
-      const tail = formatVerticalTail(kv);
+      const hv = fmtNum(h);
+      const bv = fmtNum(b);
 
-      if (hv === 0 && kv === 0) {
-        return FUNCTION_DEFS[type].baseLabel;
+      if (kv === 0) {
+        return `y = ${bv}`;
       }
 
-      switch (type) {
-        case "quadratic":
-          return `y = ${formatShiftParen(hv)}²${tail}`;
-        case "inverse":
-          return `y = 1 / ${formatShiftParen(hv)}${tail}`;
-        case "abs":
-          return `y = |${hv === 0 ? "x" : hv > 0 ? `x − ${hv}` : `x + ${Math.abs(hv)}`}|${tail}`;
-        case "sqrt":
-          return `y = √${formatShiftParen(hv)}${tail}`;
-        case "linear":
-          return `y = ${formatShiftParen(hv)}${tail}`;
-        default:
-          return FUNCTION_DEFS[type].baseLabel;
-      }
+      const kPrefix = kv === 1 ? "" : kv === -1 ? "−" : String(kv);
+      let xPart = "x";
+      if (hv > 0) xPart = `(x − ${hv})`;
+      else if (hv < 0) xPart = `(x + ${Math.abs(hv)})`;
+
+      let bPart = "";
+      if (bv > 0) bPart = ` + ${bv}`;
+      else if (bv < 0) bPart = ` − ${Math.abs(bv)}`;
+
+      return `y = ${kPrefix}${xPart}${bPart}`;
     }
 
     /**
-     * Updates formula labels, key points/asymptotes, and human-readable shift description.
+     * Builds the expanded standard linear formula string: y = kx + b_eff
      */
-    function updateGraphReadouts() {
-      const { funcType, h, k } = graphState;
-      const hv = fmtNum(h);
+    function buildStandardLinearFormula(k, h, b) {
       const kv = fmtNum(k);
-      const def = FUNCTION_DEFS[funcType];
+      const bvEff = fmtNum(b - k * h);
+
+      if (kv === 0) {
+        return `y = ${bvEff}`;
+      }
+
+      const kTerm = kv === 1 ? "x" : kv === -1 ? "−x" : `${kv}x`;
+      if (bvEff === 0) return `y = ${kTerm}`;
+      if (bvEff > 0) return `y = ${kTerm} + ${bvEff}`;
+      return `y = ${kTerm} − ${Math.abs(bvEff)}`;
+    }
+
+    /**
+     * Builds the base direct proportionality formula string: y = kx
+     */
+    function buildBaseLinearFormula(k) {
+      const kv = fmtNum(k);
+      if (kv === 0) return "y = 0";
+      if (kv === 1) return "y = x";
+      if (kv === -1) return "y = −x";
+      return `y = ${kv}x`;
+    }
+
+    /**
+     * Updates formula badges, monotonicity status, axis intercepts, and summary text.
+     */
+    function updateLinearReadouts() {
+      const kv = fmtNum(graphState.k);
+      const hv = fmtNum(graphState.h);
+      const bv = fmtNum(graphState.b);
+      const effectiveB = fmtNum(bv - kv * hv);
 
       const shiftedEl = document.getElementById("shifted-formula-display");
+      const standardEl = document.getElementById("standard-formula-display");
       const baseEl = document.getElementById("base-formula-display");
-      const keyEl = document.getElementById("key-feature-display");
+      const monoBadge = document.getElementById("monotonicity-badge");
+      const interceptsEl = document.getElementById("intercepts-display");
       const summaryEl = document.getElementById("shift-summary-text");
 
-      if (shiftedEl) shiftedEl.textContent = buildShiftedFormula(funcType, hv, kv);
-      if (baseEl) baseEl.textContent = `Ելակետային՝ ${def.baseLabel}  •  ${def.domainNote}`;
+      if (shiftedEl) shiftedEl.textContent = buildShiftedLinearFormula(kv, hv, bv);
+      if (standardEl) standardEl.textContent = `Ստանդարտ տեսք՝ ${buildStandardLinearFormula(kv, hv, bv)}`;
+      if (baseEl) baseEl.textContent = `Բազային ուղիղ՝ ${buildBaseLinearFormula(kv)}`;
 
-      if (keyEl) {
-        if (funcType === "inverse") {
-          keyEl.textContent = `Ասիմպտոտներ՝ x = ${hv} (ուղղահայաց) և y = ${kv} (հորիզոնական)`;
-        } else if (funcType === "linear") {
-          keyEl.textContent = `Անցնում է (${hv}, ${kv}) կետով • Որոշման տիրույթ՝ (−∞, +∞)`;
+      if (monoBadge) {
+        if (kv > 0) {
+          monoBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300";
+          monoBadge.textContent = "Աճող (k > 0)";
+        } else if (kv < 0) {
+          monoBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300";
+          monoBadge.textContent = "Նվազող (k < 0)";
         } else {
-          keyEl.textContent = `Բնութագրական կետ՝ (${hv}, ${kv}) • Որոշման տիրույթ՝ ${def.domainNote.replace("D(f): ", "")}`;
+          monoBadge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-700 text-slate-200";
+          monoBadge.textContent = "Հաստատուն (k = 0)";
         }
+      }
+
+      if (interceptsEl) {
+        const oyText = `(0, ${effectiveB})`;
+        let oxText = "չկա (զուգահեռ է Ox-ին)";
+        if (kv !== 0) {
+          const xInt = fmtNum(-effectiveB / kv);
+          oxText = `(${xInt}, 0)`;
+        } else if (effectiveB === 0) {
+          oxText = "համընկնում է Ox առանցքին";
+        }
+        interceptsEl.textContent = `Oy հատում՝ ${oyText}  •  Ox հատում՝ ${oxText}`;
       }
 
       if (summaryEl) {
-        const parts = [];
-        if (hv > 0) parts.push(`${hv} միավոր դեպի աջ (Ox-ի երկայնքով)`);
-        else if (hv < 0) parts.push(`${Math.abs(hv)} միավոր դեպի ձախ (Ox-ի երկայնքով)`);
+        const moves = [];
+        if (hv > 0) moves.push(`${hv} միավոր դեպի աջ (Ox-ով)`);
+        else if (hv < 0) moves.push(`${Math.abs(hv)} միավոր դեպի ձախ (Ox-ով)`);
 
-        if (kv > 0) parts.push(`${kv} միավոր դեպի վեր (Oy-ի երկայնքով)`);
-        else if (kv < 0) parts.push(`${Math.abs(kv)} միավոր դեպի վար (Oy-ի երկայնքով)`);
+        if (bv > 0) moves.push(`${bv} միավոր դեպի վեր (Oy-ով)`);
+        else if (bv < 0) moves.push(`${Math.abs(bv)} միավոր դեպի վար (Oy-ով)`);
 
-        if (parts.length === 0) {
-          summaryEl.textContent = "Տեղաշարժ չկա (h = 0, k = 0)։ Գրաֆիկը համընկնում է ելակետային ֆունկցիայի գրաֆիկին։";
+        if (moves.length === 0) {
+          summaryEl.textContent = `Տեղաշարժ չկա (h = 0, b = 0)։ Գրաֆիկը համընկնում է բազային ${buildBaseLinearFormula(kv)} ուղղին։`;
         } else {
-          summaryEl.textContent = `Գրաֆիկը տեղաշարժված է՝ ${parts.join(" և ")}։`;
+          summaryEl.textContent = `Բազային ${buildBaseLinearFormula(kv)} ուղիղը տեղաշարժված է՝ ${moves.join(" և ")}։ Հենակետ՝ (${hv}, ${bv})։`;
         }
       }
     }
 
     /**
-     * Synchronizes controls when user moves the 'h' slider.
+     * Syncs slider and numeric input for k, h, or b.
      */
-    function syncHFromSlider(val) {
-      const num = parseFloat(val);
-      graphState.h = Number.isNaN(num) ? 0 : num;
-      const numInput = document.getElementById("h-number");
-      if (numInput) numInput.value = graphState.h;
-      handleGraphControlChange();
+    function syncParamFromSlider(param, rawVal) {
+      const val = parseFloat(rawVal);
+      graphState[param] = Number.isNaN(val) ? 0 : val;
+      const numInput = document.getElementById(`${param}-number`);
+      if (numInput) numInput.value = graphState[param];
+      updateLinearReadouts();
+      drawCoordinatePlane();
     }
 
-    /**
-     * Synchronizes controls when user types into the 'h' number input.
-     */
-    function syncHFromNumber(val) {
-      let num = parseFloat(val);
-      if (Number.isNaN(num)) num = 0;
-      num = Math.max(-8, Math.min(8, num));
-      graphState.h = num;
-      const slider = document.getElementById("h-slider");
-      if (slider) slider.value = num;
-      handleGraphControlChange();
-    }
-
-    /**
-     * Synchronizes controls when user moves the 'k' slider.
-     */
-    function syncKFromSlider(val) {
-      const num = parseFloat(val);
-      graphState.k = Number.isNaN(num) ? 0 : num;
-      const numInput = document.getElementById("k-number");
-      if (numInput) numInput.value = graphState.k;
-      handleGraphControlChange();
-    }
-
-    /**
-     * Synchronizes controls when user types into the 'k' number input.
-     */
-    function syncKFromNumber(val) {
-      let num = parseFloat(val);
-      if (Number.isNaN(num)) num = 0;
-      num = Math.max(-8, Math.min(8, num));
-      graphState.k = num;
-      const slider = document.getElementById("k-slider");
-      if (slider) slider.value = num;
-      handleGraphControlChange();
-    }
-
-    /**
-     * Reads all UI controls and redraws the interactive canvas.
-     */
-    function handleGraphControlChange() {
-      const select = document.getElementById("base-func-select");
-      const baseToggle = document.getElementById("show-base-toggle");
-      const markersToggle = document.getElementById("show-markers-toggle");
-
-      if (select) graphState.funcType = select.value;
-      if (baseToggle) graphState.showBase = baseToggle.checked;
-      if (markersToggle) graphState.showMarkers = markersToggle.checked;
-
-      updateGraphReadouts();
+    function syncParamFromNumber(param, rawVal) {
+      let val = parseFloat(rawVal);
+      if (Number.isNaN(val)) val = 0;
+      const limit = param === "k" ? 5 : 6;
+      val = Math.max(-limit, Math.min(limit, val));
+      graphState[param] = val;
+      const slider = document.getElementById(`${param}-slider`);
+      if (slider) slider.value = val;
+      updateLinearReadouts();
       drawCoordinatePlane();
     }
 
     /**
-     * Applies a preset function and (h, k) shift, optionally scrolling to the interactive section.
+     * Applies preset values for (k, h, b) and scrolls smoothly to the graph.
      */
-    function applyPresetToGraph(funcType, h, k, shouldScroll = false) {
-      graphState.funcType = funcType;
-      graphState.h = h;
+    function applyPresetToGraph(k, h, b) {
       graphState.k = k;
+      graphState.h = h;
+      graphState.b = b;
 
-      const select = document.getElementById("base-func-select");
-      const hSlider = document.getElementById("h-slider");
-      const hNumber = document.getElementById("h-number");
-      const kSlider = document.getElementById("k-slider");
-      const kNumber = document.getElementById("k-number");
+      ["k", "h", "b"].forEach((p) => {
+        const s = document.getElementById(`${p}-slider`);
+        const n = document.getElementById(`${p}-number`);
+        if (s) s.value = graphState[p];
+        if (n) n.value = graphState[p];
+      });
 
-      if (select) select.value = funcType;
-      if (hSlider) hSlider.value = h;
-      if (hNumber) hNumber.value = h;
-      if (kSlider) kSlider.value = k;
-      if (kNumber) kNumber.value = k;
+      updateLinearReadouts();
+      drawCoordinatePlane();
 
-      handleGraphControlChange();
-
-      if (shouldScroll) {
-        const sec = document.getElementById("interactive-graph");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-      } else {
-        const sec = document.getElementById("interactive-graph");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-      }
+      const sec = document.getElementById("interactive-graph");
+      if (sec) sec.scrollIntoView({ behavior: "smooth" });
     }
 
     /**
-     * Resets h and k to 0 and recenters view.
+     * Resets k = 1, h = 0, b = 0 and centers the view.
      */
     function resetGraphControls() {
-      graphState.h = 0;
-      graphState.k = 0;
       graphState.panX = 0;
       graphState.panY = 0;
       graphState.zoom = 1;
-
-      const hSlider = document.getElementById("h-slider");
-      const hNumber = document.getElementById("h-number");
-      const kSlider = document.getElementById("k-slider");
-      const kNumber = document.getElementById("k-number");
-
-      if (hSlider) hSlider.value = 0;
-      if (hNumber) hNumber.value = 0;
-      if (kSlider) kSlider.value = 0;
-      if (kNumber) kNumber.value = 0;
-
-      handleGraphControlChange();
+      applyPresetToGraph(1, 0, 0);
     }
 
-    /**
-     * Adjusts canvas zoom smoothly.
-     */
     function adjustZoom(factor) {
       graphState.zoom = Math.max(0.5, Math.min(2.6, graphState.zoom * factor));
       drawCoordinatePlane();
     }
 
-    /**
-     * Resets pan and zoom back to origin center.
-     */
     function resetPanZoom() {
       graphState.panX = 0;
       graphState.panY = 0;
@@ -1149,66 +1158,42 @@
     }
 
     /**
-     * Draws a single function curve on the canvas, breaking cleanly at discontinuities/domains.
+     * Helper to draw a labeled coordinate point dot on the canvas.
      */
-    function plotFunctionCurve(ctx, width, height, originX, originY, pxPerUnit, evalFn, strokeStyle, lineWidth, isDashed) {
+    function drawPointMarker(ctx, px, py, color, label, cssWidth, cssHeight, offsetYDir = -1) {
+      if (px < -24 || px > cssWidth + 24 || py < -24 || py > cssHeight + 24) return;
+
       ctx.save();
-      ctx.strokeStyle = strokeStyle;
-      ctx.lineWidth = lineWidth;
-      ctx.setLineDash(isDashed ? [6, 6] : []);
-      ctx.lineJoin = "round";
-      ctx.lineCap = "round";
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, 5.5, 0, Math.PI * 2);
+      ctx.fill();
 
-      const stepPx = 2;
-      let pathStarted = false;
-      let prevYVal = null;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
 
-      for (let px = 0; px <= width; px += stepPx) {
-        const mathX = (px - originX) / pxPerUnit;
-        const mathY = evalFn(mathX);
+      ctx.font = "700 11px Inter, sans-serif";
+      const textWidth = ctx.measureText(label).width;
+      const boxX = Math.min(Math.max(px + 8, 6), cssWidth - textWidth - 14);
+      const boxY = offsetYDir < 0
+        ? Math.max(py - 8, 22)
+        : Math.min(py + 22, cssHeight - 8);
 
-        if (!Number.isFinite(mathY)) {
-          if (pathStarted) {
-            ctx.stroke();
-            ctx.beginPath();
-            pathStarted = false;
-          }
-          prevYVal = null;
-          continue;
-        }
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      ctx.beginPath();
+      ctx.roundRect(boxX - 4, boxY - 13, textWidth + 8, 17, 5);
+      ctx.fill();
 
-        // Prevent vertical jump lines across asymptotes like 1/x
-        if (prevYVal !== null && Math.abs(mathY - prevYVal) > 25) {
-          if (pathStarted) {
-            ctx.stroke();
-            ctx.beginPath();
-            pathStarted = false;
-          }
-        }
-
-        // Clamp extreme off-screen values so canvas coordinates stay bounded
-        const clampedY = Math.max(-1000, Math.min(1000, mathY));
-        const py = originY - clampedY * pxPerUnit;
-
-        if (!pathStarted) {
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          pathStarted = true;
-        } else {
-          ctx.lineTo(px, py);
-        }
-
-        prevYVal = mathY;
-      }
-
-      if (pathStarted) {
-        ctx.stroke();
-      }
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(label, boxX, boxY);
       ctx.restore();
     }
 
     /**
-     * Renders the full coordinate grid, axes, tick labels, base curve, shifted curve, and markers.
+     * Renders the coordinate plane, grid, axes, base line y = kx, shifted line y = k(x - h) + b, and key points.
      */
     function drawCoordinatePlane() {
       const canvas = document.getElementById("graph-canvas");
@@ -1220,7 +1205,6 @@
         const dpr = window.devicePixelRatio || 1;
         const cssWidth = parent.clientWidth;
         const cssHeight = parent.clientHeight;
-
         if (cssWidth <= 0 || cssHeight <= 0) return;
 
         if (canvas.width !== Math.round(cssWidth * dpr) || canvas.height !== Math.round(cssHeight * dpr)) {
@@ -1234,7 +1218,7 @@
         ctx.save();
         ctx.scale(dpr, dpr);
 
-        // Background
+        // White canvas background
         ctx.fillStyle = "#ffffff";
         ctx.fillRect(0, 0, cssWidth, cssHeight);
 
@@ -1242,12 +1226,11 @@
         const originX = cssWidth / 2 + graphState.panX;
         const originY = cssHeight / 2 + graphState.panY;
 
-        // Determine grid step based on zoom so labels stay legible
         let gridStep = 1;
         if (pxPerUnit < 24) gridStep = 2;
         if (pxPerUnit > 75) gridStep = 0.5;
 
-        // Minor grid lines
+        // Grid lines
         ctx.strokeStyle = "#f1f5f9";
         ctx.lineWidth = 1;
 
@@ -1271,19 +1254,16 @@
           ctx.stroke();
         }
 
-        // Coordinate Axes (Ox & Oy)
+        // Ox & Oy axes
         ctx.strokeStyle = "#475569";
         ctx.lineWidth = 1.75;
 
-        // Ox axis
         if (originY >= 0 && originY <= cssHeight) {
           ctx.beginPath();
           ctx.moveTo(0, originY);
           ctx.lineTo(cssWidth, originY);
           ctx.stroke();
         }
-
-        // Oy axis
         if (originX >= 0 && originX <= cssWidth) {
           ctx.beginPath();
           ctx.moveTo(originX, 0);
@@ -1291,139 +1271,127 @@
           ctx.stroke();
         }
 
-        // Axis labels (x and y)
+        // Axis letters
         ctx.fillStyle = "#334155";
-        ctx.font = "600 13px Inter, sans-serif";
+        ctx.font = "700 13px Inter, sans-serif";
         ctx.fillText("x", cssWidth - 18, Math.min(Math.max(originY - 8, 16), cssHeight - 10));
         ctx.fillText("y", Math.min(Math.max(originX + 8, 10), cssWidth - 18), 18);
 
-        // Tick numbers
+        // Tick labels
         ctx.fillStyle = "#64748b";
         ctx.font = "500 11px Inter, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
 
         for (let gx = minXUnit; gx <= maxXUnit; gx += gridStep) {
-          const roundedX = fmtNum(gx);
-          if (roundedX === 0) continue;
-          const xPx = originX + roundedX * pxPerUnit;
+          const rx = fmtNum(gx);
+          if (rx === 0) continue;
+          const xPx = originX + rx * pxPerUnit;
           const labelY = Math.min(Math.max(originY + 5, 4), cssHeight - 18);
-          ctx.fillText(String(roundedX), xPx, labelY);
+          ctx.fillText(String(rx), xPx, labelY);
         }
 
         ctx.textAlign = "right";
         ctx.textBaseline = "middle";
         for (let gy = minYUnit; gy <= maxYUnit; gy += gridStep) {
-          const roundedY = fmtNum(gy);
-          if (roundedY === 0) continue;
-          const yPx = originY - roundedY * pxPerUnit;
+          const ry = fmtNum(gy);
+          if (ry === 0) continue;
+          const yPx = originY - ry * pxPerUnit;
           const labelX = Math.min(Math.max(originX - 6, 26), cssWidth - 6);
-          ctx.fillText(String(roundedY), labelX, yPx);
+          ctx.fillText(String(ry), labelX, yPx);
         }
 
-        const def = FUNCTION_DEFS[graphState.funcType];
-        const hv = fmtNum(graphState.h);
         const kv = fmtNum(graphState.k);
+        const hv = fmtNum(graphState.h);
+        const bv = fmtNum(graphState.b);
 
-        // Optional asymptotes for shifted inverse function y = 1/(x - h) + k
-        if (graphState.showMarkers && graphState.funcType === "inverse") {
+        const showBase = document.getElementById("show-base-toggle")?.checked ?? true;
+        const showMarkers = document.getElementById("show-markers-toggle")?.checked ?? true;
+
+        const leftMathX = (-originX) / pxPerUnit - 2;
+        const rightMathX = (cssWidth - originX) / pxPerUnit + 2;
+
+        // 1. Base Line: y = kx (dashed)
+        if (showBase) {
           ctx.save();
-          ctx.strokeStyle = "rgba(244, 63, 94, 0.45)";
-          ctx.lineWidth = 1.25;
-          ctx.setLineDash([4, 4]);
-
-          const asymXPx = originX + hv * pxPerUnit;
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 6]);
           ctx.beginPath();
-          ctx.moveTo(asymXPx, 0);
-          ctx.lineTo(asymXPx, cssHeight);
-          ctx.stroke();
-
-          const asymYPx = originY - kv * pxPerUnit;
-          ctx.beginPath();
-          ctx.moveTo(0, asymYPx);
-          ctx.lineTo(cssWidth, asymYPx);
+          ctx.moveTo(originX + leftMathX * pxPerUnit, originY - (kv * leftMathX) * pxPerUnit);
+          ctx.lineTo(originX + rightMathX * pxPerUnit, originY - (kv * rightMathX) * pxPerUnit);
           ctx.stroke();
           ctx.restore();
         }
 
-        // Base function curve f(x)
-        if (graphState.showBase) {
-          plotFunctionCurve(
+        // 2. Shifted Line: y = k(x - h) + b (solid indigo)
+        ctx.save();
+        ctx.strokeStyle = "#4f46e5";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        const yLeft = kv * (leftMathX - hv) + bv;
+        const yRight = kv * (rightMathX - hv) + bv;
+        ctx.moveTo(originX + leftMathX * pxPerUnit, originY - yLeft * pxPerUnit);
+        ctx.lineTo(originX + rightMathX * pxPerUnit, originY - yRight * pxPerUnit);
+        ctx.stroke();
+        ctx.restore();
+
+        // 3. Key Points Markers: Oy intercept, Ox intercept, and anchor (h, b)
+        if (showMarkers) {
+          const effectiveB = fmtNum(bv - kv * hv);
+
+          // Oy intercept: (0, effectiveB)
+          drawPointMarker(
             ctx,
+            originX,
+            originY - effectiveB * pxPerUnit,
+            "#f59e0b",
+            `Oy: (0, ${effectiveB})`,
             cssWidth,
             cssHeight,
-            originX,
-            originY,
-            pxPerUnit,
-            (x) => def.evalBase(x),
-            "#94a3b8",
-            2,
-            true
+            -1
           );
-        }
 
-        // Shifted function curve f(x - h) + k
-        plotFunctionCurve(
-          ctx,
-          cssWidth,
-          cssHeight,
-          originX,
-          originY,
-          pxPerUnit,
-          (x) => {
-            const yBase = def.evalBase(x - hv);
-            return Number.isFinite(yBase) ? yBase + kv : NaN;
-          },
-          "#4f46e5",
-          3,
-          false
-        );
+          // Ox intercept: (-effectiveB / k, 0) when k != 0
+          if (kv !== 0) {
+            const xInt = fmtNum(-effectiveB / kv);
+            if (!(xInt === 0 && effectiveB === 0)) {
+              drawPointMarker(
+                ctx,
+                originX + xInt * pxPerUnit,
+                originY,
+                "#10b981",
+                `Ox: (${xInt}, 0)`,
+                cssWidth,
+                cssHeight,
+                1
+              );
+            }
+          }
 
-        // Characteristic point marker (h, k)
-        if (graphState.showMarkers) {
-          const ptX = originX + hv * pxPerUnit;
-          const ptY = originY - kv * pxPerUnit;
-
-          if (ptX >= -20 && ptX <= cssWidth + 20 && ptY >= -20 && ptY <= cssHeight + 20) {
-            ctx.save();
-            ctx.fillStyle = "#f43f5e";
-            ctx.beginPath();
-            ctx.arc(ptX, ptY, 5.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            // Point coordinate tag
-            const tagText = `(${hv}, ${kv})`;
-            ctx.font = "700 12px Inter, sans-serif";
-            ctx.textAlign = "left";
-            ctx.textBaseline = "bottom";
-
-            const textWidth = ctx.measureText(tagText).width;
-            const boxX = Math.min(ptX + 8, cssWidth - textWidth - 14);
-            const boxY = Math.max(ptY - 8, 22);
-
-            ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-            ctx.beginPath();
-            ctx.roundRect(boxX - 4, boxY - 14, textWidth + 8, 18, 5);
-            ctx.fill();
-
-            ctx.fillStyle = "#ffffff";
-            ctx.fillText(tagText, boxX, boxY);
-            ctx.restore();
+          // Anchor shifted origin point: (h, b)
+          if (hv !== 0 || bv !== 0) {
+            drawPointMarker(
+              ctx,
+              originX + hv * pxPerUnit,
+              originY - bv * pxPerUnit,
+              "#f43f5e",
+              `(${hv}, ${bv})`,
+              cssWidth,
+              cssHeight,
+              -1
+            );
           }
         }
 
         ctx.restore();
       } catch (err) {
-        // Guard against any canvas rendering edge cases
+        // Safe fallback on resize/render edge cases
       }
     }
 
     /**
-     * Attaches mouse and touch drag listeners to pan the coordinate plane smoothly.
+     * Initializes mouse and touch drag panning on the coordinate canvas.
      */
     function initCanvasInteractions() {
       const canvas = document.getElementById("graph-canvas");
@@ -1483,87 +1451,100 @@
     }
 
     // =========================================================================
-    // GAMIFIED ARMENIAN QUIZ ENGINE
+    // GAMIFIED QUIZ ENGINE (LINEAR FUNCTIONS ONLY)
     // =========================================================================
 
     const QUIZ_QUESTIONS = [
       {
-        category: "Հորիզոնական տեղաշարժ (Ox)",
-        question: "Ինչպե՞ս է տեղաշարժվում y = x² պարաբոլի գրաֆիկը y = (x − 4)² բանաձևի դեպքում։",
-        formula: "y = (x − 4)²",
+        category: "Անկյունային գործակից (k)",
+        question: "Նշված գծային ֆունկցիաներից ո՞րն է նվազող։",
+        formula: "y = kx + b",
         options: [
-          "4 միավոր դեպի աջ",
-          "4 միավոր դեպի ձախ",
-          "4 միավոր դեպի վեր",
-          "4 միավոր դեպի վար"
+          "y = 3x − 5",
+          "y = −2x + 7",
+          "y = 0.5x + 1",
+          "y = 4"
+        ],
+        correctIndex: 1,
+        explanation: "Գծային ֆունկցիան նվազող է, երբ անկյունային գործակիցը բացասական է (k < 0)։ y = −2x + 7 ֆունկցիայում k = −2 < 0։"
+      },
+      {
+        category: "Oy առանցքի հետ հատում",
+        question: "Ո՞ր կետում է y = 4x − 6 գծային ֆունկցիայի գրաֆիկը հատում Oy առանցքը։",
+        formula: "y = 4x − 6",
+        options: [
+          "(−6, 0)",
+          "(4, −6)",
+          "(0, −6)",
+          "(0, 4)"
+        ],
+        correctIndex: 2,
+        explanation: "Oy առանցքի հետ հատման կետում x = 0 է, իսկ y = b = −6, հետևաբար հատման կետն է (0, −6)։"
+      },
+      {
+        category: "Ox առանցքի հետ հատում",
+        question: "Գտնել y = 2x − 8 ուղղի և Ox առանցքի հատման կետի կոորդինատները։",
+        formula: "y = 2x − 8",
+        options: [
+          "(4, 0)",
+          "(−4, 0)",
+          "(0, −8)",
+          "(2, 0)"
         ],
         correctIndex: 0,
-        explanation: "y = f(x − h) տեսքում h = +4 է, ուստի գրաֆիկը տեղաշարժվում է 4 միավոր դեպի աջ՝ Ox առանցքի երկայնքով։"
+        explanation: "Ox առանցքի հետ հատման կետում y = 0 է. լուծելով 2x − 8 = 0 հավասարումը՝ ստանում ենք x = 4, այսինքն՝ (4, 0)։"
       },
       {
         category: "Ուղղահայաց տեղաշարժ (Oy)",
-        question: "Ո՞ր բանաձևն է ստացվում, երբ y = |x| գրաֆիկը տեղաշարժում ենք 5 միավոր դեպի վար։",
-        formula: "y = |x|  →  5 միավոր վար",
+        question: "Ինչպե՞ս պետք է տեղաշարժել y = −3x ուղիղը՝ y = −3x + 5 ուղիղը ստանալու համար։",
+        formula: "y = −3x  →  y = −3x + 5",
         options: [
-          "y = |x − 5|",
-          "y = |x + 5|",
-          "y = |x| − 5",
-          "y = |x| + 5"
+          "5 միավոր դեպի աջ",
+          "5 միավոր դեպի ձախ",
+          "5 միավոր դեպի վեր",
+          "5 միավոր դեպի վար"
         ],
         correctIndex: 2,
-        explanation: "Ուղղահայաց շարժը դեպի վար կատարվում է արտաքին գումարելիի միջոցով՝ k = −5, այսինքն՝ y = |x| − 5։"
+        explanation: "Ազատ անդամը b = +5 է, ինչը նշանակում է Oy առանցքի երկայնքով տեղաշարժ 5 միավոր դեպի վեր։"
       },
       {
-        category: "Նշանների կանոն",
-        question: "Ի՞նչ տեղաշարժ է ցույց տալիս (x + 3) արտահայտությունը y = f(x + 3) ֆունկցիայում։",
-        formula: "y = f(x + 3) = f(x − (−3))",
+        category: "Հորիզոնական տեղաշարժ (Ox)",
+        question: "Ո՞ր բանաձևն է ստացվում, երբ y = 2x ուղիղը տեղաշարժում ենք 4 միավոր դեպի աջ՝ Ox առանցքի երկայնքով։",
+        formula: "y = 2x  →  4 միավոր աջ",
         options: [
-          "h = +3 → 3 միավոր աջ",
-          "h = −3 → 3 միավոր ձախ",
-          "k = +3 → 3 միավոր վեր",
-          "k = −3 → 3 միավոր վար"
+          "y = 2(x + 4)",
+          "y = 2(x − 4)",
+          "y = 2x + 4",
+          "y = 2x − 4"
         ],
         correctIndex: 1,
-        explanation: "Քանի որ ընդհանուր տեսքը f(x − h) է, ապա x + 3 = x − (−3), հետևաբար h = −3՝ 3 միավոր դեպի ձախ։"
+        explanation: "Ox առանցքով h = +4 միավոր աջ տեղաշարժելիս x-ը փոխարինվում է (x − 4)-ով՝ ստանալով y = 2(x − 4)։"
       },
       {
-        category: "Գագաթի կոորդինատներ",
-        question: "Ո՞ր կետում է գտնվում y = (x + 2)² − 6 պարաբոլի գագաթը։",
-        formula: "y = (x + 2)² − 6",
+        category: "Զուգահեռ ուղիղներ",
+        question: "Նշված ուղիղներից ո՞րն է զուգահեռ y = 5x − 2 ուղղին։",
+        formula: "y = 5x − 2",
         options: [
-          "(2, −6)",
-          "(−2, 6)",
-          "(−2, −6)",
-          "(6, −2)"
+          "y = −5x − 2",
+          "y = 2x − 5",
+          "y = 5x + 9",
+          "y = 0.2x − 2"
         ],
         correctIndex: 2,
-        explanation: "Այստեղ h = −2 և k = −6, ուստի նախկին (0, 0) գագաթը տեղափոխվում է (−2, −6) կետը։"
-      },
-      {
-        category: "Ասիմպտոտներ",
-        question: "Որո՞նք են y = 1 / (x − 1) + 3 հիպերբոլի ասիմպտոտները։",
-        formula: "y = 1 / (x − 1) + 3",
-        options: [
-          "x = −1 և y = −3",
-          "x = 1 և y = 3",
-          "x = 3 և y = 1",
-          "x = 0 և y = 3"
-        ],
-        correctIndex: 1,
-        explanation: "Տեղաշարժված հիպերբոլի ուղղահայաց ասիմպտոտը x = h = 1 ուղիղն է, իսկ հորիզոնականը՝ y = k = 3 ուղիղը։"
+        explanation: "Երկու գծային ֆունկցիաների գրաֆիկները զուգահեռ են, երբ դրանց անկյունային գործակիցները հավասար են (k₁ = k₂ = 5)։"
       },
       {
         category: "Առօրյա կյանք",
-        question: "Տաքսու առաքման հիմնական գումարին ավելանում է 600 դրամ ֆիքսված վճար։ Ինչպե՞ս կփոխվի կախվածության գրաֆիկը։",
-        formula: "C(x) = f(x) + 600",
+        question: "Տաքսու նստելավարձը 600 դրամ է, իսկ յուրաքանչյուր կիլոմետրի արժեքը՝ 100 դրամ։ Ո՞ր գծային ֆունկցիան է արտահայտում ուղեվարձը (y)՝ կախված ճանապարհից (x)։",
+        formula: "Նստելավարձ = 600, 1 կմ = 100",
         options: [
-          "Կտեղաշարժվի 600 միավոր դեպի վեր",
-          "Կտեղաշարժվի 600 միավոր դեպի ձախ",
-          "Կշրջվի ներքև",
-          "Չի փոխվի"
+          "y = 600x + 100",
+          "y = 100x + 600",
+          "y = 100(x − 600)",
+          "y = −100x + 600"
         ],
-        correctIndex: 0,
-        explanation: "Ֆիքսված հավելումը ավելանում է ֆունկցիայի արժեքին (+600), ինչը համապատասխանում է ուղղահայաց տեղաշարժին դեպի վեր։"
+        correctIndex: 1,
+        explanation: "Ֆիքսված նստելավարձը (600) ազատ անդամն է (b), իսկ 1 կմ-ի արժեքը (100)՝ անկյունային գործակիցը (k), ուստի y = 100x + 600։"
       }
     ];
 
@@ -1575,9 +1556,6 @@
       answered: false
     };
 
-    /**
-     * Renders the active quiz question and answer choices.
-     */
     function renderQuizQuestion() {
       const q = QUIZ_QUESTIONS[quizState.currentIndex];
       quizState.answered = false;
@@ -1613,15 +1591,12 @@
           <span>${optText}</span>
           <span class="text-xs font-bold text-slate-400 math-badge">${["A", "B", "C", "D"][idx] || ""}</span>
         `;
-        btn.onclick = () => handleSelectQuizOption(idx, btn);
+        btn.onclick = () => handleSelectQuizOption(idx);
         optionsContainer.appendChild(btn);
       });
     }
 
-    /**
-     * Evaluates the user's selected answer, updates XP and streak, and shows explanation.
-     */
-    function handleSelectQuizOption(selectedIdx, clickedBtn) {
+    function handleSelectQuizOption(selectedIdx) {
       if (quizState.answered) return;
       quizState.answered = true;
 
@@ -1663,7 +1638,7 @@
         quizState.streak = 0;
         feedbackBox.className = "rounded-2xl p-4 sm:p-5 border border-rose-200 bg-rose-50/80 text-sm leading-relaxed space-y-3";
         feedbackTitle.className = "font-bold text-base text-rose-900";
-        feedbackTitle.textContent = "Այս անգամ ճիշտ չէ, բայց արի՛ պարզենք պատճառը";
+        feedbackTitle.textContent = "Սխալ պատասխան. տեսնենք բացատրությունը";
       }
 
       feedbackExplanation.textContent = q.explanation;
@@ -1674,9 +1649,6 @@
         quizState.currentIndex === QUIZ_QUESTIONS.length - 1 ? "Տեսնել արդյունքները →" : "Հաջորդ հարցը →";
     }
 
-    /**
-     * Advances to the next quiz question or shows the final summary screen.
-     */
     function handleNextQuestion() {
       if (quizState.currentIndex < QUIZ_QUESTIONS.length - 1) {
         quizState.currentIndex += 1;
@@ -1686,9 +1658,6 @@
       }
     }
 
-    /**
-     * Displays the end-of-quiz summary with score, correct count, and encouragement.
-     */
     function showQuizSummary() {
       document.getElementById("quiz-question-view").classList.add("hidden");
       document.getElementById("quiz-summary-view").classList.remove("hidden");
@@ -1702,19 +1671,16 @@
 
       if (ratio >= 0.8) {
         msgEl.textContent =
-          "Գերազանց արդյունք է։ Դու հիանալի ես կողմնորոշվում ֆունկցիաների գրաֆիկների և Ox ու Oy առանցքների երկայնքով տեղաշարժերի մեջ։";
+          "Գերազանց արդյունք է։ Դու հիանալի տիրապետում ես գծային ֆունկցիային, k և b գործակիցներին ու կոորդինատային առանցքներով տեղաշարժերին։";
       } else if (ratio >= 0.5) {
         msgEl.textContent =
-          "Լավ արդյունք է։ Կարող ես ևս մեկ անգամ փորձել ինտերակտիվ գրաֆիկում h և k արժեքները՝ հատկապես (x − h) նշանը ամրապնդելու համար։";
+          "Լավ արդյունք է։ Փորձիր ևս մեկ անգամ ինտերակտիվ գրաֆիկում փոփոխել k, h և b պարամետրերը՝ գիտելիքներդ ամրապնդելու համար։";
       } else {
         msgEl.textContent =
-          "Հիանալի սկիզբ է։ Նայիր տեսական կանոններին ու ինտերակտիվ գրաֆիկին, ապա նորից փորձիր թեստը։";
+          "Հիանալի սկիզբ է։ Վերանայիր գծային ֆունկցիայի տեսական կանոնները և կրկին անցիր թեստը։";
       }
     }
 
-    /**
-     * Resets the quiz to question 1.
-     */
     function restartQuiz() {
       quizState.currentIndex = 0;
       quizState.score = 0;
@@ -1724,10 +1690,9 @@
       renderQuizQuestion();
     }
 
-    // Initialize interactive modules once DOM is ready
     document.addEventListener("DOMContentLoaded", () => {
       initCanvasInteractions();
-      updateGraphReadouts();
+      updateLinearReadouts();
       drawCoordinatePlane();
       renderQuizQuestion();
     });
